@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Chrome Liquid Glass — Obsidian",
-  "version": "2.2.1",
-  "description": "Giao diện Chrome tối kính Obsidian v2.2.1 — Mesh 1920×128, toolbar kính mờ nổi & khử xám thanh tab.",
+  "version": "2.2.2",
+  "description": "Giao diện Chrome tối kính Obsidian v2.2.2 — Toolbar liền mạch 1920×256, không còn vạch ngang thừa dưới thanh dấu trang.",
   "theme": {
     "images": {
       "theme_frame": "images/theme_frame.png",

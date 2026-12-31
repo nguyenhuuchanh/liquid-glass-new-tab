@@ -1,6 +1,11 @@
 .DS_Store
 Thumbs.db
 _metadata/
+Cached Theme.pak
+.chanh/
 *.zip
+*.crx
+*.pem
 .env
 .env.*
+

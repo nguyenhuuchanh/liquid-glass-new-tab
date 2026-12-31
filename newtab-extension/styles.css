@@ -21,7 +21,7 @@
   }
 }
 
-/* Synced with Dynamic Island Rust (C:\dy-rust\src\state.rs) */
+/* Synced with Dynamic Island Rust color tokens */
 :root,
 :root[data-skin="obsidian"] {
   --bg-base: #05070d;

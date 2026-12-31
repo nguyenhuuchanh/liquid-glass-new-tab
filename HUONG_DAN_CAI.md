@@ -1,8 +1,8 @@
-# Hướng dẫn cài đặt & cập nhật Chrome Liquid Glass (Theme v2.2.1 + New Tab v2.5.2)
+# Hướng dẫn cài đặt & cập nhật Chrome Liquid Glass (Theme v2.2.2 + New Tab v2.5.2)
 
 Bộ **Chrome Liquid Glass** gồm 3 Theme khung trên Chrome và 1 tiện ích Trang Tab Mới (**0 MB RAM nền**, hoàn toàn offline, không có `service_worker`):
 
-- **Khung trên Chrome (`v2.2.1`, chọn 1 trong 3):**
+- **Khung trên Chrome (`v2.2.2`, chọn 1 trong 3):**
   - `theme-obsidian` — Đen kính Obsidian
   - `theme-aurora` — Đêm Cực Quang xanh tím
   - `theme-daylight` — Kính Sáng ban ngày
@@ -11,7 +11,7 @@ Bộ **Chrome Liquid Glass** gồm 3 Theme khung trên Chrome và 1 tiện ích 
 ## Nếu bạn ĐÃ cài bản cũ
 
 1. Mở `chrome://extensions/` (bật **Chế độ dành cho nhà phát triển**).
-2. Với **Theme khung trên** (`theme-obsidian`, `theme-aurora` hoặc `theme-daylight` `v2.2.1`): bấm **Tải tiện ích đã giải nén** → chọn lại đúng thư mục `theme-obsidian`, `theme-aurora` hoặc `theme-daylight` đang dùng để Chrome biên dịch lại gói màu mới.
+2. Với **Theme khung trên** (`theme-obsidian`, `theme-aurora` hoặc `theme-daylight` `v2.2.2`): mở **`chrome://settings/appearance`** → bấm **Đặt lại về mặc định** trước để Chrome xả bản đệm cũ, sau đó quay lại `chrome://extensions/` bấm **Tải tiện ích đã giải nén** → chọn lại đúng thư mục `theme-obsidian`, `theme-aurora` hoặc `theme-daylight` đang dùng để Chrome biên dịch lại gói màu mới (đã bỏ vạch sáng đáy `theme_toolbar.png` và nâng lên `1920×256` chống lặp vạch dưới thanh dấu trang).
 3. Ở thẻ **Chrome Liquid Glass — New Tab**, bấm nút **↻ Tải lại** (Reload) để nhận bản `v2.5.2`.
 
 ## Nếu cài mới lần đầu (3 bước)
