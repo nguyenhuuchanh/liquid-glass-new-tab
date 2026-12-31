@@ -24,3 +24,7 @@ Bộ giao diện Chrome phong cách kính mờ hiện đại gồm **3 theme khu
 3. Chọn **Tải tiện ích đã giải nén** lần 2 → chọn thư mục `newtab-extension`.
 
 Xem thêm chi tiết trong [HUONG_DAN_CAI.md](./HUONG_DAN_CAI.md).
+
+## Giấy phép
+
+Phát hành theo giấy phép [MIT](./LICENSE).
