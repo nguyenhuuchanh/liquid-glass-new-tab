@@ -1,6 +1,15 @@
-# Chrome Liquid Glass
+# Liquid Glass New Tab (Chrome Liquid Glass)
 
 Bộ giao diện Chrome phong cách kính mờ hiện đại gồm **3 theme khung trên** và **1 tiện ích Trang Tab Mới (Manifest V3)** chạy hoàn toàn offline, không có `service_worker`.
+
+## What it does
+
+- Replaces Chrome New Tab with a frosted-glass (glassmorphism) start page (`newtab-extension/`).
+- Includes a live clock, web/URL search bar, and customizable 3D-tilt shortcuts.
+- Offers 10 smooth ambient effects (plus static off), 5 mesh color presets, and 3 matching frosted-glass Chrome themes (`theme-obsidian/`, `theme-aurora/`, `theme-daylight/`).
+- Runs fully offline with no background `service_worker` — all settings, shortcuts, notes, and Pomodoro state stay in your browser (`chrome.storage.local`).
+
+**Search terms:** liquid glass new tab, Chrome new tab extension, glassmorphism new tab.
 
 ## Thành phần
 
