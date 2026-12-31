@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script src="theme-init.js"></script>
+  <title>Tab mới — Liquid Glass</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="wallpaper-layer" class="wallpaper-layer" aria-hidden="true"></div>
+  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+
+  <!-- Top header keeps center completely empty so Dynamic Island never overlaps controls -->
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <div id="date-badge" class="glass-pill date-badge" aria-live="off">
+        <svg class="prism-emblem" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="prism-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#818cf8" />
+            </linearGradient>
+          </defs>
+          <path d="M12 3a9 9 0 1 1-7.45 3.95" stroke="url(#prism-grad)" stroke-width="2.4" stroke-linecap="round" />
+          <circle class="prism-dot" cx="12" cy="12" r="2.8" fill="url(#prism-grad)" />
+        </svg>
+        <span id="date-text"></span>
+      </div>
+      <button
+        id="header-focus-chip"
+        type="button"
+        class="glass-pill focus-chip"
+        hidden
+        aria-label="Cuộn tới bộ đếm tập trung"
+      ></button>
+    </div>
+
+    <div class="top-bar-right glass-pill control-cluster" role="toolbar" aria-label="Điều khiển giao diện">
+      <button
+        id="btn-command"
+        type="button"
+        class="pill-btn"
+        title="Mở bảng lệnh nhanh (Ctrl+K)"
+        aria-label="Mở bảng lệnh nhanh"
+      ></button>
+      <span class="cluster-divider" aria-hidden="true"></span>
+      <button
+        id="btn-zen"
+        type="button"
+        class="pill-btn"
+        aria-pressed="false"
+        title="Bật/tắt chế độ tập trung Zen (phím Z)"
+        aria-label="Chế độ tập trung Zen"
+      ></button>
+      <span class="cluster-divider" aria-hidden="true"></span>
+      <button
+        id="btn-cycle-skin"
+        type="button"
+        class="pill-btn"
+        title="Đổi tông kính (Obsidian / Cực quang / Kính sáng)"
+        aria-label="Đổi tông kính"
+      ></button>
+      <span class="cluster-divider" aria-hidden="true"></span>
+      <button
+        id="btn-cycle-ambient"
+        type="button"
+        class="pill-btn"
+        title="Đổi hiệu ứng nền động (9 hiệu ứng)"
+        aria-label="Đổi hiệu ứng nền động"
+      ></button>
+      <span class="cluster-divider" aria-hidden="true"></span>
+      <button
+        id="btn-toggle-motion"
+        type="button"
+        class="pill-btn"
+        title="Tạm dừng hoặc phát nền động"
+        aria-label="Tạm dừng nền động"
+      ></button>
+      <span class="cluster-divider" aria-hidden="true"></span>
+      <button
+        id="btn-settings"
+        type="button"
+        class="pill-btn"
+        commandfor="settings-panel"
+        command="toggle-popover"
+        aria-label="Mở cài đặt giao diện"
+        title="Cài đặt giao diện"
+      ></button>
+    </div>
+  </header>
+
+  <main id="main-content" class="dashboard">
+    <section class="hero" aria-label="Đồng hồ và lời chào">
+      <div class="clock-wrap">
+        <time id="clock-time" class="clock-time">00:00</time>
+        <span id="clock-seconds" class="clock-seconds" hidden>00</span>
+      </div>
+      <h1 id="greeting-text" class="greeting-text">Xin chào</h1>
+    </section>
+
+    <section class="search-section" aria-label="Tìm kiếm đa công cụ">
+      <form id="search-form" class="search-shell glass-surface specular-surface" role="search">
+        <span id="search-icon-slot" class="search-leading-icon" aria-hidden="true"></span>
+        <label for="search-input" class="sr-only">Tìm kiếm web hoặc nhập địa chỉ</label>
+        <input
+          id="search-input"
+          class="search-input"
+          type="search"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Tìm kiếm hoặc nhập URL… (phím / · Ctrl+K bảng lệnh)"
+        >
+        <button
+          id="search-clear"
+          type="button"
+          class="icon-btn search-clear"
+          hidden
+          aria-label="Xóa nội dung tìm kiếm"
+        ></button>
+        <button
+          id="search-submit"
+          type="submit"
+          class="search-submit"
+          aria-label="Tìm kiếm"
+        >Tìm</button>
+      </form>
+
+      <div id="engine-pills" class="engine-pills" role="group" aria-label="Chọn công cụ tìm kiếm"></div>
+    </section>
+
+    <section id="shortcuts-section" class="shortcuts-section" aria-labelledby="shortcuts-heading">
+      <div class="section-head">
+        <div class="section-head-left">
+          <h2 id="shortcuts-heading" class="section-title">Lối tắt nhanh</h2>
+          <div id="category-filters" class="category-filters" role="group" aria-label="Lọc theo danh mục"></div>
+        </div>
+        <button id="btn-add-shortcut" type="button" class="action-btn glass-chip">
+          <span class="btn-icon" data-icon="plus" aria-hidden="true"></span>
+          <span>Thêm lối tắt</span>
+        </button>
+      </div>
+
+      <div id="shortcuts-grid" class="shortcuts-grid" role="list"></div>
+      <p id="shortcuts-empty" class="empty-state" hidden>Chưa có lối tắt trong danh mục này.</p>
+    </section>
+
+    <section id="widgets-row" class="widgets-row" aria-label="Ghi chú và tập trung">
+      <article id="notes-card" class="glass-surface widget-card specular-surface">
+        <div class="widget-head">
+          <label for="quick-notes" class="widget-title">Ghi chú nhanh</label>
+          <div class="widget-actions">
+            <span id="notes-count" class="widget-meta">0 ký tự</span>
+            <button id="btn-copy-notes" type="button" class="icon-btn" title="Sao chép ghi chú" aria-label="Sao chép ghi chú"></button>
+            <button id="btn-clear-notes" type="button" class="icon-btn" title="Xóa ghi chú" aria-label="Xóa ghi chú"></button>
+          </div>
+        </div>
+        <textarea
+          id="quick-notes"
+          class="notes-input"
+          rows="3"
+          placeholder="Viết nhanh ý tưởng, lịch học, việc cần làm… (tự lưu)"
+        ></textarea>
+      </article>
+
+      <article id="focus-card" class="glass-surface widget-card focus-card specular-surface">
+        <div class="widget-head">
+          <h2 class="widget-title">Tập trung Pomodoro</h2>
+          <div id="focus-presets" class="preset-group" role="group" aria-label="Chọn thời lượng tập trung"></div>
+        </div>
+        <div class="focus-body">
+          <div class="focus-ring-wrap">
+            <svg id="focus-ring-svg" class="focus-ring" viewBox="0 0 88 88" aria-hidden="true">
+              <defs>
+                <linearGradient id="focus-arc-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#818cf8" />
+                </linearGradient>
+                <filter id="focus-glow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="3.2" />
+                </filter>
+              </defs>
+              <circle class="focus-ring-track" cx="44" cy="44" r="37"></circle>
+              <circle id="focus-ring-glow" class="focus-ring-glow" cx="44" cy="44" r="37" filter="url(#focus-glow)"></circle>
+              <circle id="focus-ring-progress" class="focus-ring-progress" cx="44" cy="44" r="37"></circle>
+            </svg>
+            <div class="focus-readout">
+              <span id="focus-time" class="focus-time">25:00</span>
+              <span id="focus-mode-label" class="focus-mode-label">Tập trung</span>
+            </div>
+          </div>
+          <div class="focus-controls">
+            <button id="btn-focus-toggle" type="button" class="primary-btn">Bắt đầu</button>
+            <button id="btn-focus-reset" type="button" class="secondary-btn" aria-label="Đặt lại bộ đếm">Đặt lại</button>
+            <span id="focus-sessions-badge" class="focus-sessions-badge">Hôm nay: 0 phiên</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="kbd-footer" aria-label="Phím tắt nhanh">
+      <span><kbd>/</kbd> Tìm kiếm</span>
+      <span class="kbd-sep" aria-hidden="true">·</span>
+      <span><kbd>Ctrl+K</kbd> Bảng lệnh</span>
+      <span class="kbd-sep" aria-hidden="true">·</span>
+      <span><kbd>Z</kbd> Chế độ Zen</span>
+      <span class="kbd-sep" aria-hidden="true">·</span>
+      <span><kbd>Alt+P</kbd> Pomodoro</span>
+    </footer>
+  </main>
+
+  <!-- Settings Popover -->
+  <aside id="settings-panel" class="settings-panel glass-surface" popover aria-labelledby="settings-title">
+    <div class="panel-head">
+      <h2 id="settings-title" class="panel-title">Cài đặt giao diện</h2>
+      <button
+        id="btn-close-settings"
+        type="button"
+        class="icon-btn"
+        commandfor="settings-panel"
+        command="hide-popover"
+        aria-label="Đóng cài đặt"
+      ></button>
+    </div>
+
+    <div class="panel-body">
+      <fieldset class="panel-group">
+        <legend class="panel-label">Tông kính (đồng bộ Dynamic Island)</legend>
+        <div id="skin-options" class="option-grid option-grid-2"></div>
+      </fieldset>
+
+      <fieldset class="panel-group">
+        <legend class="panel-label">Hiệu ứng nền động</legend>
+        <div id="ambient-options" class="option-grid option-grid-3"></div>
+      </fieldset>
+
+      <fieldset class="panel-group">
+        <legend class="panel-label">Phối màu nền</legend>
+        <div id="mesh-options" class="option-grid option-grid-2"></div>
+      </fieldset>
+
+      <fieldset class="panel-group">
+        <legend class="panel-label">Ảnh nền tùy chọn</legend>
+        <div class="file-row">
+          <label for="wallpaper-file" class="secondary-btn file-btn">Chọn ảnh từ máy</label>
+          <input id="wallpaper-file" class="sr-only" type="file" accept="image/*">
+          <button id="btn-clear-wallpaper" type="button" class="secondary-btn" disabled>Xóa ảnh</button>
+        </div>
+        <div class="slider-row">
+          <label for="blur-range" class="slider-label">
+            <span>Độ mờ kính</span>
+            <output id="blur-output" for="blur-range">18px</output>
+          </label>
+          <input id="blur-range" type="range" min="0" max="32" step="1" value="18">
+        </div>
+        <div class="slider-row">
+          <label for="dim-range" class="slider-label">
+            <span>Độ tối phủ nền</span>
+            <output id="dim-output" for="dim-range">32%</output>
+          </label>
+          <input id="dim-range" type="range" min="0" max="75" step="1" value="32">
+        </div>
+      </fieldset>
+
+      <fieldset class="panel-group">
+        <legend class="panel-label">Hiển thị</legend>
+        <label class="field-label" for="setting-user-name">Tên lời chào</label>
+        <input id="setting-user-name" class="text-input" type="text" maxlength="30" placeholder="Ví dụ: Minh">
+
+        <label class="toggle-row" for="toggle-seconds">
+          <span>Hiện giây trên đồng hồ</span>
+          <input id="toggle-seconds" type="checkbox">
+        </label>
+        <label class="toggle-row" for="toggle-widgets">
+          <span>Hiện Ghi chú &amp; Pomodoro</span>
+          <input id="toggle-widgets" type="checkbox" checked>
+        </label>
+        <label class="toggle-row" for="toggle-power-saver">
+          <span>Tiết kiệm pin (tắt kính mờ)</span>
+          <input id="toggle-power-saver" type="checkbox">
+        </label>
+      </fieldset>
+
+      <fieldset class="panel-group">
+        <legend class="panel-label">Dấu trang &amp; sao lưu</legend>
+        <div class="data-actions">
+          <button id="btn-import-bookmarks" type="button" class="secondary-btn">Nhập dấu trang Chrome</button>
+        </div>
+        <div class="data-actions">
+          <button id="btn-export-data" type="button" class="secondary-btn">Xuất JSON</button>
+          <label for="import-file" class="secondary-btn file-btn">Nhập JSON</label>
+          <input id="import-file" class="sr-only" type="file" accept="application/json,.json">
+          <button id="btn-reset-all" type="button" class="danger-btn">Mặc định</button>
+        </div>
+      </fieldset>
+    </div>
+  </aside>
+
+  <!-- Spotlight Command Palette Dialog -->
+  <dialog id="command-dialog" class="modal-dialog command-dialog glass-surface" closedby="any" aria-labelledby="command-dialog-title">
+    <h2 id="command-dialog-title" class="sr-only">Bảng lệnh nhanh</h2>
+    <div class="command-head">
+      <span id="command-icon-slot" class="search-leading-icon" aria-hidden="true"></span>
+      <label for="command-input" class="sr-only">Nhập lệnh hoặc tên lối tắt</label>
+      <input
+        id="command-input"
+        class="command-input"
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="Tìm lối tắt, đổi giao diện, bật Zen hoặc gõ lệnh…"
+      >
+      <button id="btn-close-command" type="button" class="icon-btn" aria-label="Đóng bảng lệnh"></button>
+    </div>
+    <ul id="command-list" class="command-list" role="listbox" aria-label="Kết quả lệnh"></ul>
+    <p class="command-foot" aria-hidden="true">
+      <span><kbd>↑↓</kbd> Chọn</span>
+      <span><kbd>Enter</kbd> Thực thi</span>
+      <span><kbd>Esc</kbd> Đóng</span>
+    </p>
+  </dialog>
+
+  <!-- Add / Edit Shortcut Dialog -->
+  <dialog id="shortcut-dialog" class="modal-dialog glass-surface" closedby="any" aria-labelledby="shortcut-dialog-title">
+    <form id="shortcut-form" class="dialog-form" novalidate>
+      <div class="panel-head">
+        <h2 id="shortcut-dialog-title" class="panel-title">Thêm lối tắt</h2>
+        <div class="head-right-actions">
+          <button id="btn-dialog-import-bm" type="button" class="chip-link-btn">Nhập từ Chrome</button>
+          <button id="btn-close-shortcut" type="button" class="icon-btn" aria-label="Đóng hộp thoại"></button>
+        </div>
+      </div>
+
+      <div id="sc-presets-wrap" class="form-field">
+        <span class="field-label">Gợi ý nhanh (chọn 1 chạm)</span>
+        <div id="sc-presets" class="preset-chip-row" role="group" aria-label="Gợi ý trang web phổ biến"></div>
+      </div>
+
+      <div class="form-field">
+        <label class="field-label" for="sc-title">Tên lối tắt <span class="req">*</span></label>
+        <input id="sc-title" class="text-input" type="text" maxlength="40" required placeholder="Ví dụ: Tài liệu học tập">
+      </div>
+
+      <div class="form-field">
+        <label class="field-label" for="sc-url">Địa chỉ URL <span class="req">*</span></label>
+        <input id="sc-url" class="text-input" type="url" required placeholder="https://example.com" aria-describedby="sc-url-hint sc-error">
+        <p id="sc-url-hint" class="field-hint">Tự thêm https:// nếu bạn nhập tên miền ngắn.</p>
+      </div>
+
+      <div class="form-field">
+        <label class="field-label" for="sc-category">Danh mục</label>
+        <select id="sc-category" class="select-input">
+          <option value="Học tập">Học tập</option>
+          <option value="AI & Code">AI &amp; Code</option>
+          <option value="Giải trí">Giải trí</option>
+          <option value="Tiện ích">Tiện ích</option>
+        </select>
+      </div>
+
+      <fieldset class="form-field">
+        <legend class="field-label">Biểu tượng &amp; màu nhấn</legend>
+        <div id="sc-icon-picker" class="icon-picker" role="group" aria-label="Chọn biểu tượng"></div>
+        <div id="sc-color-picker" class="color-picker" role="group" aria-label="Chọn màu nhấn"></div>
+      </fieldset>
+
+      <div id="sc-reorder-row" class="reorder-row" hidden>
+        <span class="field-label">Vị trí hiển thị</span>
+        <div class="reorder-btns">
+          <button id="btn-move-prev" type="button" class="secondary-btn">Đưa lên trước</button>
+          <button id="btn-move-next" type="button" class="secondary-btn">Đưa ra sau</button>
+        </div>
+      </div>
+
+      <p id="sc-error" class="field-error" role="alert" hidden></p>
+
+      <div class="dialog-actions">
+        <button id="btn-delete-shortcut" type="button" class="danger-btn" hidden>Xóa lối tắt</button>
+        <div class="dialog-actions-right">
+          <button id="btn-cancel-shortcut" type="button" class="secondary-btn">Hủy</button>
+          <button id="btn-save-shortcut" type="submit" class="primary-btn">Lưu lối tắt</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Chrome Bookmark Importer Dialog -->
+  <dialog id="bookmarks-dialog" class="modal-dialog glass-surface" closedby="any" aria-labelledby="bookmarks-dialog-title">
+    <form id="bookmarks-form" class="dialog-form">
+      <div class="panel-head">
+        <h2 id="bookmarks-dialog-title" class="panel-title">Nhập từ Dấu trang Chrome</h2>
+        <button id="btn-close-bookmarks" type="button" class="icon-btn" aria-label="Đóng hộp thoại dấu trang"></button>
+      </div>
+      <div class="form-field">
+        <label for="bm-search" class="sr-only">Lọc dấu trang</label>
+        <input id="bm-search" class="text-input" type="search" autocomplete="off" placeholder="Lọc theo tên hoặc địa chỉ…">
+      </div>
+      <div id="bm-list" class="bm-list" role="group" aria-label="Danh sách dấu trang có thể nhập"></div>
+      <p id="bm-empty" class="field-hint" hidden>Không còn dấu trang mới nào phù hợp.</p>
+      <div class="dialog-actions dialog-actions-end">
+        <button id="btn-bm-cancel" type="button" class="secondary-btn">Hủy</button>
+        <button id="btn-bm-import" type="submit" class="primary-btn">Nhập các mục đã chọn</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirmation Dialog -->
+  <dialog id="confirm-dialog" class="modal-dialog modal-dialog-sm glass-surface" closedby="any" aria-labelledby="confirm-dialog-title">
+    <div class="dialog-form">
+      <div class="panel-head">
+        <h2 id="confirm-dialog-title" class="panel-title">Xác nhận thao tác</h2>
+      </div>
+      <p id="confirm-dialog-message" class="confirm-message"></p>
+      <div class="dialog-actions dialog-actions-end">
+        <button id="btn-confirm-cancel" type="button" class="secondary-btn">Hủy</button>
+        <button id="btn-confirm-ok" type="button" class="danger-btn">Xác nhận</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toast-icon" class="toast-icon" aria-hidden="true"></span>
+    <span id="toast-text"></span>
+  </div>
+
+  <script src="ambient.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

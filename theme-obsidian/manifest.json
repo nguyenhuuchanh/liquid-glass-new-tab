@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Chrome Liquid Glass — Obsidian",
+  "version": "2.2.0",
+  "description": "Giao diện Chrome tối kính Obsidian v2.2 — Mesh 1920×128, toolbar kính mờ nổi & khử xám thanh tab.",
+  "theme": {
+    "images": {
+      "theme_frame": "images/theme_frame.png",
+      "theme_frame_inactive": "images/theme_frame.png",
+      "theme_toolbar": "images/theme_toolbar.png",
+      "theme_tab_background": "images/theme_tab_background.png"
+    },
+    "colors": {
+      "frame": [8, 11, 18],
+      "frame_inactive": [9, 12, 20],
+      "frame_incognito": [5, 7, 12],
+      "frame_incognito_inactive": [6, 8, 14],
+      "background_tab": [12, 16, 25],
+      "background_tab_inactive": [10, 14, 22],
+      "background_tab_incognito": [8, 11, 18],
+      "background_tab_incognito_inactive": [8, 11, 18],
+      "toolbar": [17, 22, 33],
+      "toolbar_top_separator_frame_active": [28, 36, 52],
+      "toolbar_top_separator_frame_inactive": [22, 28, 42],
+      "tab_text": [248, 250, 252],
+      "tab_background_text": [203, 213, 225],
+      "tab_background_text_inactive": [172, 186, 205],
+      "tab_background_text_incognito": [203, 213, 225],
+      "tab_background_text_incognito_inactive": [165, 180, 200],
+      "bookmark_text": [203, 213, 225],
+      "toolbar_button_icon": [203, 213, 225],
+      "omnibox_background": [11, 14, 21],
+      "omnibox_text": [248, 250, 252],
+      "ntp_background": [7, 10, 16],
+      "ntp_text": [248, 250, 252],
+      "ntp_link": [56, 189, 248]
+    },
+    "tints": {
+      "buttons": [0.56, 0.2, 0.88],
+      "frame": [-1, -1, 0.5],
+      "frame_inactive": [-1, -1, 0.5],
+      "frame_incognito": [-1, -1, 0.5],
+      "frame_incognito_inactive": [-1, -1, 0.5],
+      "background_tab": [-1, -1, 0.5]
+    }
+  }
+}

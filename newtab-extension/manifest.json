@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Chrome Liquid Glass — New Tab",
+  "version": "2.3.0",
+  "offline_enabled": true,
+  "description": "Trang Tab Mới Liquid Glass v2.3 — 9 hiệu ứng nền động studio, 5 phối màu mesh (có Mộng Đào), viền Liquid Prism, đồng hồ kính gradient, Pomodoro Alt+P, bảng lệnh Ctrl+K.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": ["storage"],
+  "optional_permissions": ["bookmarks"],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

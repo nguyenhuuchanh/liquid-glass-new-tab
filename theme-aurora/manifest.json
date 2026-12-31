@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Chrome Liquid Glass — Đêm Cực Quang",
+  "version": "2.2.0",
+  "description": "Giao diện Chrome Đêm Cực Quang v2.2 — Mesh 1920×128, toolbar kính mờ nổi & khử xám thanh tab.",
+  "theme": {
+    "images": {
+      "theme_frame": "images/theme_frame.png",
+      "theme_frame_inactive": "images/theme_frame.png",
+      "theme_toolbar": "images/theme_toolbar.png",
+      "theme_tab_background": "images/theme_tab_background.png"
+    },
+    "colors": {
+      "frame": [11, 16, 36],
+      "frame_inactive": [12, 18, 40],
+      "frame_incognito": [7, 10, 24],
+      "frame_incognito_inactive": [8, 12, 28],
+      "background_tab": [15, 22, 48],
+      "background_tab_inactive": [13, 19, 43],
+      "background_tab_incognito": [10, 15, 34],
+      "background_tab_incognito_inactive": [10, 15, 34],
+      "toolbar": [20, 28, 58],
+      "toolbar_top_separator_frame_active": [38, 50, 96],
+      "toolbar_top_separator_frame_inactive": [30, 40, 78],
+      "tab_text": [241, 245, 255],
+      "tab_background_text": [210, 220, 255],
+      "tab_background_text_inactive": [182, 195, 242],
+      "tab_background_text_incognito": [210, 220, 255],
+      "tab_background_text_incognito_inactive": [175, 188, 235],
+      "bookmark_text": [199, 210, 254],
+      "toolbar_button_icon": [210, 220, 255],
+      "omnibox_background": [12, 17, 38],
+      "omnibox_text": [241, 245, 255],
+      "ntp_background": [8, 11, 26],
+      "ntp_text": [241, 245, 255],
+      "ntp_link": [129, 140, 248]
+    },
+    "tints": {
+      "buttons": [0.64, 0.35, 0.88],
+      "frame": [-1, -1, 0.5],
+      "frame_inactive": [-1, -1, 0.5],
+      "frame_incognito": [-1, -1, 0.5],
+      "frame_incognito_inactive": [-1, -1, 0.5],
+      "background_tab": [-1, -1, 0.5]
+    }
+  }
+}
