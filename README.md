@@ -4,18 +4,19 @@ Bộ giao diện Chrome phong cách kính mờ hiện đại gồm **3 theme khu
 
 ## Thành phần
 
-- `theme-obsidian/` — Giao diện tối kính Obsidian (v2.2.0)
-- `theme-aurora/` — Giao diện Đêm Cực Quang xanh tím (v2.2.0)
-- `theme-daylight/` — Giao diện Kính Sáng ban ngày (v2.2.0)
-- `newtab-extension/` — Trang Tab Mới Liquid Glass (v2.3.0)
+- `theme-obsidian/` — Giao diện tối kính Obsidian (**v2.2.1**)
+- `theme-aurora/` — Giao diện Đêm Cực Quang xanh tím (**v2.2.1**)
+- `theme-daylight/` — Giao diện Kính Sáng ban ngày (**v2.2.1**)
+- `newtab-extension/` — Trang Tab Mới Liquid Glass (**v2.5.2**, `minimum_chrome_version: "114"`)
 
-## Tính năng nổi bật (New Tab)
+## Tính năng nổi bật (New Tab v2.5.2)
 
-- 9 hiệu ứng nền động, 5 phối màu mesh và 3 tông kính (+ theo hệ thống).
-- Đồng hồ kính gradient, ghi chú nhanh và hẹn giờ Pomodoro (`Alt + P`).
-- Bảng lệnh nhanh Spotlight (`Ctrl + K`), chế độ tập trung Zen (`Z`).
-- Nhập dấu trang Chrome 1 chạm (quyền `bookmarks` chỉ xin khi người dùng bấm nút), sao lưu/khôi phục JSON.
-- Chế độ tiết kiệm pin (tắt làm mờ kính).
+- **10 hiệu ứng nền động mượt** (`Sóng mây`, `Cực quang`, `Ngân hà sao`, `Đom đóm`, `Bong bóng kính`, `Mưa kính`, `Tuyết rơi`, `Hoa đào`, `Lá vàng`, `Nắng ấm`) + `Tắt nền`, 5 phối màu mesh và 3 tông kính (+ theo hệ thống).
+- Đồng hồ kính gradient, thẻ lối tắt nghiêng 3D nhẹ, ghi chú nhanh và hẹn giờ Pomodoro (`Alt + P`) kèm bộ hẹn giờ đúng hạn kết thúc.
+- Bảng lệnh nhanh Spotlight (`Ctrl + K`), chế độ tập trung Zen (`Z`), công tắc **Tạm dừng nền động** và **Tiết kiệm pin** trong Cài đặt.
+- Phân biệt chuẩn URL vs từ khóa tìm kiếm: `3.14`, `node.js`, `app.py` tự chuyển sang tìm kiếm; hỗ trợ thêm & mở thẳng địa chỉ cục bộ như `localhost:3000`, `127.0.0.1:8080`, `nas.local:5000` (`http://`).
+- Nhập dấu trang Chrome 1 chạm (quyền `bookmarks` chỉ xin khi người dùng bấm nút), sao lưu/khôi phục JSON, cảnh báo rõ toàn bộ dữ liệu bị xóa trước khi bấm **Mặc định**.
+- 3 bộ theme `v2.2.1` đã dọn các khóa màu thừa không còn được Chromium đọc.
 
 ## Cài đặt nhanh
 

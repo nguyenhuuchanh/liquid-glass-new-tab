@@ -33,10 +33,11 @@
     { id: "Starfield", label: "Ngân hà sao", shortLabel: "Sao" },
     { id: "Fireflies", label: "Đom đóm", shortLabel: "Đóm" },
     { id: "LiquidBubbles", label: "Bong bóng kính", shortLabel: "Bong bóng" },
+    { id: "PrismRain", label: "Mưa kính", shortLabel: "Mưa kính" },
     { id: "Snow", label: "Tuyết rơi", shortLabel: "Tuyết" },
     { id: "Sakura", label: "Hoa đào", shortLabel: "Đào" },
     { id: "AutumnLeaves", label: "Lá vàng", shortLabel: "Lá vàng" },
-    { id: "Sunbeams", label: "Nắng chói", shortLabel: "Nắng" },
+    { id: "Sunbeams", label: "Nắng ấm", shortLabel: "Nắng" },
     { id: "None", label: "Tắt nền", shortLabel: "Tắt" },
   ];
 
@@ -104,7 +105,7 @@
     motionPaused: false,
     zenMode: false,
     searchEngine: "google",
-    userName: "",
+    userName: "Chanh",
     showSeconds: false,
     showWidgets: true,
     powerSaver: false,
@@ -115,10 +116,10 @@
   const DEFAULT_SHORTCUTS = [
     { id: "yt", title: "YouTube", url: "https://www.youtube.com", category: "Giải trí", icon: "play", color: "#ef4444" },
     { id: "fb", title: "Facebook", url: "https://www.facebook.com", category: "Giải trí", icon: "users", color: "#3b82f6" },
-    { id: "wiki", title: "Wikipedia", url: "https://vi.wikipedia.org", category: "Học tập", icon: "graduation", color: "#f59e0b" },
+    { id: "haui", title: "ĐH Công nghiệp HaUI", url: "https://www.haui.edu.vn", category: "Học tập", icon: "graduation", color: "#f59e0b" },
     { id: "nb", title: "NotebookLM", url: "https://notebooklm.google.com", category: "AI & Code", icon: "sparkles", color: "#38bdf8" },
     { id: "gem", title: "Gemini", url: "https://gemini.google.com", category: "AI & Code", icon: "cpu", color: "#818cf8" },
-    { id: "mdn", title: "MDN Web Docs", url: "https://developer.mozilla.org", category: "Học tập", icon: "book", color: "#f43f5e" },
+    { id: "sfl", title: "Trường Ngoại ngữ", url: "https://sfl.haui.edu.vn", category: "Học tập", icon: "book", color: "#f43f5e" },
     { id: "gh", title: "GitHub", url: "https://github.com", category: "AI & Code", icon: "code", color: "#94a3b8" },
     { id: "pp", title: "PayPal", url: "https://www.paypal.com", category: "Tiện ích", icon: "wallet", color: "#0ea5e9" },
     { id: "fv", title: "Fiverr Gigs", url: "https://www.fiverr.com", category: "Tiện ích", icon: "briefcase", color: "#22c55e" },
@@ -157,6 +158,7 @@
     moon: ["M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"],
     monitor: ["M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z", "M8 21h8", "M12 17v4"],
     sparkles: ["M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z", "M19 3v4", "M17 5h4"],
+    waves: ["M2 6c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0", "M2 12c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0", "M2 18c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"],
     pause: ["M8 5h3v14H8z", "M14 5h3v14h-3z"],
     play: ["M7 5l12 7-12 7z"],
     settings: ["M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", "M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"],
@@ -289,11 +291,41 @@
 
   function safeParseUrl(raw) {
     const trimmed = String(raw || "").trim();
-    if (!trimmed) return null;
-    if (/^(javascript|data|vbscript|file):/i.test(trimmed)) return null;
-    const candidate = /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)
-      ? trimmed
-      : `https://${trimmed}`;
+    if (!trimmed || /\s/.test(trimmed)) return null;
+    if (/^(javascript|data|vbscript|file|about|blob|chrome|edge):/i.test(trimmed)) return null;
+
+    let candidate = trimmed;
+    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(trimmed)) {
+      if (!/^https?:\/\//i.test(trimmed)) return null;
+      const afterScheme = trimmed.replace(/^https?:\/\//i, "");
+      const hostPort = afterScheme.split(/[/?#]/, 1)[0];
+      const hostOnly = hostPort.replace(/:\d{1,5}$/, "");
+      if (!hostOnly) return null;
+      if (/^[0-9.]+$/.test(hostOnly) && !isValidIpv4(hostOnly)) return null;
+    } else {
+      const hostPort = trimmed.split(/[/?#]/, 1)[0];
+      const hpMatch = /^([a-zA-Z0-9.-]+)(?::(\d{1,5}))?$/.exec(hostPort);
+      if (!hpMatch) return null;
+      const host = hpMatch[1].toLowerCase();
+      const portStr = hpMatch[2];
+      if (portStr !== undefined) {
+        const port = Number(portStr);
+        if (port < 1 || port > 65535) return null;
+      }
+      let isLocal = false;
+      if (/^[0-9.]+$/.test(host)) {
+        if (!isValidIpv4(host)) return null;
+        isLocal = true;
+      } else if (host === "localhost") {
+        isLocal = true;
+      } else if (/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(host)) {
+        isLocal = host.endsWith(".local");
+      } else {
+        return null;
+      }
+      candidate = `${isLocal ? "http" : "https"}://${trimmed}`;
+    }
+
     try {
       const parsed = new URL(candidate);
       if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
@@ -303,11 +335,29 @@
     }
   }
 
+  function isValidIpv4(host) {
+    const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(host);
+    if (!m) return false;
+    for (let i = 1; i <= 4; i++) {
+      const part = m[i];
+      if (part.length > 1 && part.startsWith("0")) return false;
+      const n = Number(part);
+      if (n < 0 || n > 255) return false;
+    }
+    return true;
+  }
+
   function looksLikeDirectUrl(input) {
-    const s = input.trim();
+    const s = String(input || "").trim();
     if (!s || /\s/.test(s)) return false;
-    if (/^https?:\/\//i.test(s)) return true;
-    return /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/.*)?$/i.test(s);
+    if (/^https?:\/\//i.test(s)) return Boolean(safeParseUrl(s));
+    if (
+      !/[/:?#]/.test(s) &&
+      /^[^/]+\.(?:js|mjs|cjs|ts|tsx|jsx|py|rs|go|c|cpp|h|hpp|java|cs|rb|php|md|json|yaml|yml|toml|css|scss|less|txt|log|sql|sh|bat|ps1|vue|svelte)$/i.test(s)
+    ) {
+      return false;
+    }
+    return Boolean(safeParseUrl(s));
   }
 
   function domainFromUrl(url) {
@@ -368,26 +418,92 @@
     }
   }
 
-  // Optical Liquid-Glass Specular Cursor Sheen (single delegated listener, idle 0% CPU)
+  // Optical Liquid-Glass Specular Cursor Sheen + subtle 3D card tilt (cached rect, 0% idle CPU)
   function initSpecularSheen() {
     if (window.matchMedia("(hover: none)").matches || reducedMotionQuery.matches) return;
     let pending = false;
     let lastEvent = null;
+    let activeCard = null;
+    let cachedEl = null;
+    let cachedRect = null;
+
+    const resetTilt = (card) => {
+      if (!card) return;
+      card.classList.remove("is-tilting");
+      card.style.removeProperty("--rx");
+      card.style.removeProperty("--ry");
+    };
+
+    const invalidateRect = () => {
+      cachedEl = null;
+      cachedRect = null;
+    };
+    window.addEventListener("resize", invalidateRect, { passive: true });
+    window.addEventListener("scroll", invalidateRect, { passive: true });
+
     document.addEventListener("pointermove", (event) => {
-      if (settings.powerSaver) return;
+      if (settings.powerSaver) {
+        if (activeCard) {
+          resetTilt(activeCard);
+          activeCard = null;
+        }
+        invalidateRect();
+        return;
+      }
       const surface = event.target instanceof Element ? event.target.closest(".specular-surface") : null;
-      if (!surface) return;
+      if (!surface) {
+        if (activeCard) {
+          resetTilt(activeCard);
+          activeCard = null;
+        }
+        invalidateRect();
+        return;
+      }
       lastEvent = { surface, x: event.clientX, y: event.clientY };
       if (pending) return;
       pending = true;
       requestAnimationFrame(() => {
         pending = false;
         if (!lastEvent) return;
-        const rect = lastEvent.surface.getBoundingClientRect();
-        lastEvent.surface.style.setProperty("--mx", `${(lastEvent.x - rect.left).toFixed(1)}px`);
-        lastEvent.surface.style.setProperty("--my", `${(lastEvent.y - rect.top).toFixed(1)}px`);
+        const { surface: el, x, y } = lastEvent;
+        if (el !== cachedEl || !cachedRect) {
+          cachedEl = el;
+          cachedRect = el.getBoundingClientRect();
+        }
+        const rect = cachedRect;
+        const lx = x - rect.left;
+        const ly = y - rect.top;
+        el.style.setProperty("--mx", `${lx.toFixed(1)}px`);
+        el.style.setProperty("--my", `${ly.toFixed(1)}px`);
+
+        const card = el.classList.contains("shortcut-card") ? el : null;
+        if (card !== activeCard) {
+          resetTilt(activeCard);
+          activeCard = card;
+        }
+        if (card && !settings.motionPaused && rect.width > 0 && rect.height > 0) {
+          const nx = (lx / rect.width - 0.5) * 2;
+          const ny = (ly / rect.height - 0.5) * 2;
+          card.classList.add("is-tilting");
+          card.style.setProperty("--ry", `${(nx * 4.5).toFixed(2)}deg`);
+          card.style.setProperty("--rx", `${(-ny * 4.2).toFixed(2)}deg`);
+        }
       });
     }, { passive: true });
+
+    document.addEventListener("pointerleave", () => {
+      resetTilt(activeCard);
+      activeCard = null;
+      invalidateRect();
+    }, { passive: true });
+  }
+
+  function pulseHeaderIcon(btn) {
+    if (!btn || settings.powerSaver || reducedMotionQuery.matches) return;
+    btn.classList.remove("is-bouncing");
+    void btn.offsetWidth;
+    btn.classList.add("is-bouncing");
+    setTimeout(() => btn.classList.remove("is-bouncing"), 420);
   }
 
   // Top-layer exit animation fallback (Modern Web Guidance)
@@ -459,11 +575,9 @@
     els.ambientCanvas = document.getElementById("ambient-canvas");
     els.dateText = document.getElementById("date-text");
     els.headerFocusChip = document.getElementById("header-focus-chip");
-    els.btnCommand = document.getElementById("btn-command");
     els.btnZen = document.getElementById("btn-zen");
     els.btnCycleSkin = document.getElementById("btn-cycle-skin");
     els.btnCycleAmbient = document.getElementById("btn-cycle-ambient");
-    els.btnToggleMotion = document.getElementById("btn-toggle-motion");
     els.btnSettings = document.getElementById("btn-settings");
     els.clockTime = document.getElementById("clock-time");
     els.clockSeconds = document.getElementById("clock-seconds");
@@ -506,6 +620,7 @@
     els.settingUserName = document.getElementById("setting-user-name");
     els.toggleSeconds = document.getElementById("toggle-seconds");
     els.toggleWidgets = document.getElementById("toggle-widgets");
+    els.toggleMotionPaused = document.getElementById("toggle-motion-paused");
     els.togglePowerSaver = document.getElementById("toggle-power-saver");
     els.btnImportBookmarks = document.getElementById("btn-import-bookmarks");
     els.btnExportData = document.getElementById("btn-export-data");
@@ -593,12 +708,6 @@
     els.btnCopyNotes.appendChild(createSvgIcon("copy"));
     els.btnClearNotes.appendChild(createSvgIcon("trash"));
 
-    els.btnCommand.replaceChildren(createSvgIcon("command"));
-    const cmdLabel = document.createElement("span");
-    cmdLabel.className = "pill-label";
-    cmdLabel.textContent = "Ctrl+K";
-    els.btnCommand.appendChild(cmdLabel);
-
     els.btnZen.replaceChildren(createSvgIcon("zen"));
     const zenLabel = document.createElement("span");
     zenLabel.className = "pill-label";
@@ -648,6 +757,7 @@
     els.settingUserName.value = settings.userName;
     els.toggleSeconds.checked = settings.showSeconds;
     els.toggleWidgets.checked = settings.showWidgets;
+    if (els.toggleMotionPaused) els.toggleMotionPaused.checked = Boolean(settings.motionPaused);
     els.togglePowerSaver.checked = settings.powerSaver;
     document.body.classList.toggle("power-saver", settings.powerSaver);
     els.clockSeconds.hidden = !settings.showSeconds;
@@ -659,7 +769,6 @@
     applyZenState();
     updateSkinCycleButton();
     updateAmbientCycleButton();
-    updateMotionButton();
     if (els.settingsPanel.matches(":popover-open")) {
       renderSettingsOptions();
     }
@@ -668,6 +777,9 @@
       window.AmbientEngine.setSkin(settings.skin);
       window.AmbientEngine.setTheme(settings.ambient);
       window.AmbientEngine.setPaused(settings.motionPaused);
+      if (typeof window.AmbientEngine.setPowerSaver === "function") {
+        window.AmbientEngine.setPowerSaver(settings.powerSaver);
+      }
     }
   }
 
@@ -693,7 +805,8 @@
   function updateAmbientCycleButton() {
     if (!els.btnCycleAmbient) return;
     const ambMeta = AMBIENT_THEMES.find((a) => a.id === settings.ambient) || AMBIENT_THEMES[0];
-    els.btnCycleAmbient.replaceChildren(createSvgIcon("sparkles"));
+    const ambIcon = settings.ambient === "Sunbeams" ? "sun" : settings.ambient === "Starfield" ? "sparkles" : "waves";
+    els.btnCycleAmbient.replaceChildren(createSvgIcon(ambIcon));
     const label = document.createElement("span");
     label.className = "pill-label";
     label.textContent = ambMeta.shortLabel || ambMeta.label;
@@ -703,20 +816,6 @@
       `Đổi hiệu ứng nền (hiện tại: ${ambMeta.label})`
     );
     els.btnCycleAmbient.title = `Hiệu ứng nền: ${ambMeta.label} (bấm để đổi)`;
-  }
-
-  function updateMotionButton() {
-    const isOff = settings.motionPaused || settings.ambient === "None";
-    const iconName = isOff ? "play" : "pause";
-    const text = isOff ? "Phát nền động" : "Tạm dừng nền động";
-    els.btnToggleMotion.replaceChildren(createSvgIcon(iconName));
-    const label = document.createElement("span");
-    label.className = "pill-label";
-    label.textContent = isOff ? "Phát nền" : "Tạm dừng";
-    els.btnToggleMotion.appendChild(label);
-    // Do not set aria-pressed when label changes (WCAG 2.2.2)
-    els.btnToggleMotion.setAttribute("aria-label", text);
-    els.btnToggleMotion.title = text;
   }
 
   const dateFormatter = new Intl.DateTimeFormat("vi-VN", {
@@ -918,6 +1017,11 @@
     });
 
     els.shortcutsGrid.replaceChildren(frag);
+    if (!CSS.supports("animation-delay: calc(sibling-index() * 0.1s)")) {
+      [...els.shortcutsGrid.children].forEach((el, index) => {
+        el.style.setProperty("--sibling-index", String(index + 1));
+      });
+    }
   }
 
   function renderSettingsOptions() {
@@ -1082,7 +1186,7 @@
       return;
     }
     if (!validUrl) {
-      els.scError.textContent = "URL không hợp lệ. Chỉ hỗ trợ http:// hoặc https://.";
+      els.scError.textContent = "URL không hợp lệ. Ví dụ: haui.edu.vn hoặc localhost:3000.";
       els.scError.hidden = false;
       els.scUrl.focus();
       return;
@@ -1267,6 +1371,21 @@
         },
       },
       {
+        id: "ambient-PrismRain",
+        title: "Hiệu ứng nền: Mưa kính",
+        sub: "Hạt mưa pha lê xiên chéo kèm vòng nước loang",
+        tag: "Nền",
+        keywords: "prism rain mua kinh mua pha le",
+        icon: "sparkles",
+        run: async () => {
+          settings.ambient = "PrismRain";
+          settings.motionPaused = false;
+          applySkinAndVisuals();
+          await StorageAdapter.set(STORAGE_KEYS.SETTINGS, settings);
+          showToast("Hiệu ứng nền: Mưa kính");
+        },
+      },
+      {
         id: "ambient-CloudWaves",
         title: "Hiệu ứng nền: Sóng mây",
         sub: "Mây bồng bềnh & gợn sóng sương mù phát sáng",
@@ -1428,7 +1547,7 @@
     const entry = commandEntries[idx];
     if (!entry) return;
     lastCommandExecAt = performance.now();
-    // Close after current Enter keypress completes so restored focus on #btn-command doesn't re-open it
+    // Close after current Enter keypress completes cleanly
     requestAnimationFrame(() => closeTopLayer(els.commandDialog, false));
     entry.run();
   }
@@ -1989,12 +2108,12 @@
   }
 
   function bindEvents() {
-    els.btnCommand.addEventListener("click", openCommandPalette);
     els.btnZen.addEventListener("click", toggleZenMode);
     els.btnCycleSkin.addEventListener("click", async () => {
       const order = ["obsidian", "aurora", "daylight"];
       const idx = order.indexOf(settings.skin);
       settings.skin = order[(idx + 1) % order.length];
+      pulseHeaderIcon(els.btnCycleSkin);
       applySkinAndVisuals();
       await StorageAdapter.set(STORAGE_KEYS.SETTINGS, settings);
       const label = SKINS.find((s) => s.id === settings.skin)?.label || settings.skin;
@@ -2006,13 +2125,31 @@
         const idx = activeIds.indexOf(settings.ambient);
         settings.ambient = activeIds[(idx + 1) % activeIds.length];
         settings.motionPaused = false;
+        pulseHeaderIcon(els.btnCycleAmbient);
         applySkinAndVisuals();
         await StorageAdapter.set(STORAGE_KEYS.SETTINGS, settings);
         const label = AMBIENT_THEMES.find((a) => a.id === settings.ambient)?.label || settings.ambient;
         showToast(`Hiệu ứng nền: ${label}`);
       });
     }
-    els.btnToggleMotion.addEventListener("click", toggleMotion);
+    if (els.toggleMotionPaused) {
+      els.toggleMotionPaused.addEventListener("change", async () => {
+        settings.motionPaused = els.toggleMotionPaused.checked;
+        applySkinAndVisuals();
+        await StorageAdapter.set(STORAGE_KEYS.SETTINGS, settings);
+      });
+    }
+
+    // Subtle Liquid Glass ripple when clicking open background space
+    document.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0 || anyModalOpen()) return;
+      if (els.settingsPanel.matches(":popover-open")) return;
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target || target.closest("a, button, input, select, textarea, label, .glass-surface, .glass-pill, .shortcut-card, .engine-pill, .filter-pill, dialog, [popover]")) return;
+      if (window.AmbientEngine && typeof window.AmbientEngine.triggerRipple === "function") {
+        window.AmbientEngine.triggerRipple(event.clientX, event.clientY);
+      }
+    }, { passive: true });
 
     els.headerFocusChip.addEventListener("click", () => {
       els.focusCard.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -2253,6 +2390,9 @@
       } else {
         delete document.documentElement.dataset.powerSaver;
       }
+      if (window.AmbientEngine && typeof window.AmbientEngine.setPowerSaver === "function") {
+        window.AmbientEngine.setPowerSaver(settings.powerSaver);
+      }
       StorageAdapter.mirrorTheme(settings.skin, schemeForSkin(settings.skin), settings.powerSaver);
       await StorageAdapter.set(STORAGE_KEYS.SETTINGS, settings);
     });
@@ -2272,7 +2412,7 @@
     });
 
     els.btnResetAll.addEventListener("click", async () => {
-      const ok = await askConfirm("Khôi phục giao diện, lối tắt và cài đặt về mặc định ban đầu?");
+      const ok = await askConfirm("Thao tác này sẽ XÓA toàn bộ ghi chú, ảnh nền tùy chọn, số phiên Pomodoro hôm nay, thay thế mọi lối tắt và đưa cài đặt về mặc định. Tiếp tục?");
       if (!ok) return;
       settings = { ...DEFAULT_SETTINGS };
       shortcuts = DEFAULT_SHORTCUTS.map((s) => ({ ...s }));
@@ -2366,8 +2506,37 @@
   }
 
   let clockTimerId = null;
+  let focusDeadlineTimerId = null;
+  let focusDeadlineEndTs = null;
+
+  function syncFocusDeadlineTimer() {
+    if (!focusState.running || !focusState.endTimestamp) {
+      if (focusDeadlineTimerId !== null) {
+        clearTimeout(focusDeadlineTimerId);
+        focusDeadlineTimerId = null;
+      }
+      focusDeadlineEndTs = null;
+      return;
+    }
+    if (focusDeadlineEndTs === focusState.endTimestamp && focusDeadlineTimerId !== null) {
+      return;
+    }
+    if (focusDeadlineTimerId !== null) {
+      clearTimeout(focusDeadlineTimerId);
+    }
+    focusDeadlineEndTs = focusState.endTimestamp;
+    const waitMs = Math.max(0, focusState.endTimestamp - Date.now() + 25);
+    focusDeadlineTimerId = setTimeout(() => {
+      focusDeadlineTimerId = null;
+      focusDeadlineEndTs = null;
+      syncFocusTick();
+      if (!document.hidden) renderFocus();
+      scheduleClockTick();
+    }, waitMs);
+  }
 
   function scheduleClockTick() {
+    syncFocusDeadlineTimer();
     if (clockTimerId !== null) {
       clearTimeout(clockTimerId);
       clockTimerId = null;
@@ -2430,6 +2599,10 @@
     renderEnginePills();
     renderCategoryFilters();
     renderShortcuts();
+    if (!reducedMotionQuery.matches && !settings.powerSaver) {
+      document.body.classList.add("is-entering");
+      setTimeout(() => document.body.classList.remove("is-entering"), 900);
+    }
     syncFocusTick();
     renderFocus();
     updateClock();

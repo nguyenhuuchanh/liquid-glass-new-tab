@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Chrome Liquid Glass — Kính Sáng",
-  "version": "2.2.0",
-  "description": "Giao diện Chrome Kính Sáng CrystalDaylight v2.2 — Mesh 1920×128, toolbar kính mờ sáng & khử đục thanh tab.",
+  "version": "2.2.1",
+  "description": "Giao diện Chrome Kính Sáng CrystalDaylight v2.2.1 — Mesh 1920×128, toolbar kính mờ sáng & khử đục thanh tab.",
   "theme": {
     "images": {
       "theme_frame": "images/theme_frame.png",
@@ -13,20 +13,12 @@
     "colors": {
       "frame": [230, 238, 248],
       "frame_inactive": [233, 240, 249],
-      "frame_incognito": [26, 32, 46],
-      "frame_incognito_inactive": [28, 34, 48],
       "background_tab": [220, 230, 243],
       "background_tab_inactive": [225, 234, 245],
-      "background_tab_incognito": [20, 25, 38],
-      "background_tab_incognito_inactive": [22, 28, 42],
       "toolbar": [248, 250, 253],
-      "toolbar_top_separator_frame_active": [203, 213, 225],
-      "toolbar_top_separator_frame_inactive": [214, 222, 233],
       "tab_text": [15, 23, 42],
       "tab_background_text": [30, 41, 59],
       "tab_background_text_inactive": [71, 85, 105],
-      "tab_background_text_incognito": [203, 213, 225],
-      "tab_background_text_incognito_inactive": [165, 180, 200],
       "bookmark_text": [30, 41, 59],
       "toolbar_button_icon": [30, 41, 59],
       "omnibox_background": [255, 255, 255],
@@ -39,8 +31,6 @@
       "buttons": [0.58, 0.35, 0.28],
       "frame": [-1, -1, 0.5],
       "frame_inactive": [-1, -1, 0.5],
-      "frame_incognito": [-1, -1, 0.5],
-      "frame_incognito_inactive": [-1, -1, 0.5],
       "background_tab": [-1, -1, 0.5]
     }
   }

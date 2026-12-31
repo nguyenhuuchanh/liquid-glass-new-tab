@@ -43,14 +43,6 @@
 
     <div class="top-bar-right glass-pill control-cluster" role="toolbar" aria-label="Điều khiển giao diện">
       <button
-        id="btn-command"
-        type="button"
-        class="pill-btn"
-        title="Mở bảng lệnh nhanh (Ctrl+K)"
-        aria-label="Mở bảng lệnh nhanh"
-      ></button>
-      <span class="cluster-divider" aria-hidden="true"></span>
-      <button
         id="btn-zen"
         type="button"
         class="pill-btn"
@@ -71,16 +63,8 @@
         id="btn-cycle-ambient"
         type="button"
         class="pill-btn"
-        title="Đổi hiệu ứng nền động (9 hiệu ứng)"
+        title="Đổi hiệu ứng nền động (10 hiệu ứng)"
         aria-label="Đổi hiệu ứng nền động"
-      ></button>
-      <span class="cluster-divider" aria-hidden="true"></span>
-      <button
-        id="btn-toggle-motion"
-        type="button"
-        class="pill-btn"
-        title="Tạm dừng hoặc phát nền động"
-        aria-label="Tạm dừng nền động"
       ></button>
       <span class="cluster-divider" aria-hidden="true"></span>
       <button
@@ -270,7 +254,7 @@
       <fieldset class="panel-group">
         <legend class="panel-label">Hiển thị</legend>
         <label class="field-label" for="setting-user-name">Tên lời chào</label>
-        <input id="setting-user-name" class="text-input" type="text" maxlength="30" placeholder="Ví dụ: Minh">
+        <input id="setting-user-name" class="text-input" type="text" maxlength="30" placeholder="Ví dụ: Chanh">
 
         <label class="toggle-row" for="toggle-seconds">
           <span>Hiện giây trên đồng hồ</span>
@@ -279,6 +263,10 @@
         <label class="toggle-row" for="toggle-widgets">
           <span>Hiện Ghi chú &amp; Pomodoro</span>
           <input id="toggle-widgets" type="checkbox" checked>
+        </label>
+        <label class="toggle-row" for="toggle-motion-paused">
+          <span>Tạm dừng nền động</span>
+          <input id="toggle-motion-paused" type="checkbox">
         </label>
         <label class="toggle-row" for="toggle-power-saver">
           <span>Tiết kiệm pin (tắt kính mờ)</span>
@@ -343,7 +331,7 @@
 
       <div class="form-field">
         <label class="field-label" for="sc-title">Tên lối tắt <span class="req">*</span></label>
-        <input id="sc-title" class="text-input" type="text" maxlength="40" required placeholder="Ví dụ: Tài liệu học tập">
+        <input id="sc-title" class="text-input" type="text" maxlength="40" required placeholder="Ví dụ: Cổng sinh viên HaUI">
       </div>
 
       <div class="form-field">
