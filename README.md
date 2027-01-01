@@ -2,6 +2,13 @@
 
 Bộ giao diện Chrome phong cách kính mờ hiện đại gồm **3 theme khung trên** và **1 tiện ích Trang Tab Mới (Manifest V3)** chạy hoàn toàn offline, không có `service_worker`.
 
+## Giao diện thực tế
+
+![Trang Tab Mới — Đêm Cực Quang](docs/images/newtab-aurora.png)
+![Trang Tab Mới — Kính Sáng](docs/images/newtab-daylight.png)
+
+*Ảnh chụp trực tiếp từ giao diện tiện ích chạy trong Chrome (sử dụng danh sách lối tắt và ghi chú mẫu sạch, không chứa dữ liệu cá nhân).*
+
 ## What it does
 
 - Replaces Chrome New Tab with a frosted-glass (glassmorphism) start page (`newtab-extension/`).
