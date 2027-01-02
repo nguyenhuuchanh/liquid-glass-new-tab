@@ -106,7 +106,7 @@
     if (gradCacheKey === key) return cachedGrads;
     gradCacheKey = key;
 
-    // dy-rust synced: soft aurora ribbons with luminous lower curtain crest (zero hard edges!)
+    // glass-token synced: soft aurora ribbons with luminous lower curtain crest (zero hard edges!)
     const auroraRibbons = isLight
       ? [
           { y: 0.24, h: 220, stops: [[0, "rgba(16, 185, 129, 0)"], [0.42, "rgba(16, 185, 129, 0.14)"], [0.74, "rgba(16, 185, 129, 0.24)"], [0.90, "rgba(110, 231, 183, 0.10)"], [1, "rgba(16, 185, 129, 0)"]], crest: "rgba(16, 185, 129, 0.22)" },
@@ -224,7 +224,7 @@
     rainMistGrad.addColorStop(0, "rgba(125, 211, 252, 0)");
     rainMistGrad.addColorStop(1, isLight ? "rgba(186, 230, 253, 0.34)" : "rgba(56, 189, 248, 0.14)");
 
-    // dy-rust synced: Snow mist + bottom snow drift
+    // glass-token synced: Snow mist + bottom snow drift
     const snowMistGrad = ctx.createLinearGradient(0, 0, 0, height * 0.62);
     snowMistGrad.addColorStop(0, isLight ? "rgba(186, 230, 253, 0.24)" : "rgba(148, 197, 255, 0.10)");
     snowMistGrad.addColorStop(1, "rgba(186, 230, 253, 0)");
@@ -233,7 +233,7 @@
     snowDriftGrad.addColorStop(0, isLight ? "rgba(255, 255, 255, 0.74)" : "rgba(224, 242, 254, 0.16)");
     snowDriftGrad.addColorStop(1, isLight ? "rgba(224, 242, 254, 0.90)" : "rgba(148, 163, 184, 0.08)");
 
-    // dy-rust synced: Starfield deep sky wash & Fireflies twilight emerald-indigo wash
+    // glass-token synced: Starfield deep sky wash & Fireflies twilight emerald-indigo wash
     const starSkyGrad = ctx.createLinearGradient(0, 0, 0, height);
     if (isLight) {
       starSkyGrad.addColorStop(0, "rgba(199, 210, 254, 0.22)");
@@ -368,7 +368,7 @@
     return getSprite(`crystal_${isLight ? "l" : "d"}`, 48, (octx, s) => {
       const c = s / 2;
       octx.translate(c, c);
-      // dy-rust synced: icy cyan outer halo glow
+      // glass-token synced: icy cyan outer halo glow
       octx.strokeStyle = isLight ? "rgba(14, 165, 233, 0.30)" : "rgba(125, 211, 252, 0.34)";
       octx.lineCap = "round";
       octx.lineWidth = 4.2;
@@ -1037,7 +1037,7 @@
   function drawCloudWaves(isLight) {
     const grads = ensureGradCache(isLight);
 
-    // dy-rust synced: soft twinkling stars in the upper sky
+    // glass-token synced: soft twinkling stars in the upper sky
     for (const s of stars) {
       const tw = 0.22 + 0.58 * (0.5 + 0.5 * Math.sin(simTime * s.speed + s.phase));
       const sx = s.x - px * 8 * s.depth;
@@ -1104,7 +1104,7 @@
 
   function drawAurora(isLight) {
     const grads = ensureGradCache(isLight);
-    // dy-rust synced: twinkling stars behind aurora curtains (both dark & subtle light)
+    // glass-token synced: twinkling stars behind aurora curtains (both dark & subtle light)
     for (const s of stars) {
       const a = 0.24 + 0.44 * (0.5 + 0.5 * Math.sin(simTime * s.speed + s.phase));
       const sx = s.x - px * 8 * s.depth;
@@ -1210,7 +1210,7 @@
         ctx.drawImage(sp, -sz / 2, -sz / 2, sz, sz);
         ctx.restore();
       } else {
-        // dy-rust synced: soft halo around regular stars
+        // glass-token synced: soft halo around regular stars
         ctx.fillStyle = `rgba(${tones[s.tone]}, ${(a * (isLight ? 0.16 : 0.28)).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(sx, sy, s.r * 2.3, 0, Math.PI * 2);
@@ -1241,7 +1241,7 @@
         ctx.lineTo(shootingStar.x - shootingStar.vx * 0.24 * t1, shootingStar.y - shootingStar.vy * 0.24 * t1);
         ctx.stroke();
       }
-      // Glowing shooting-star head (dy-rust style)
+      // Glowing shooting-star head (glass-token style)
       const headOrb = getOrbSprite("shoot_head", isLight ? 2 : 255, isLight ? 132 : 255, isLight ? 199 : 255, 0.95);
       ctx.globalAlpha = ratio;
       ctx.drawImage(headOrb, shootingStar.x - 10, shootingStar.y - 10, 20, 20);
@@ -1254,7 +1254,7 @@
   }
 
   function drawFireflies(isLight) {
-    // dy-rust synced: twilight emerald-indigo wash + lime/amber/cream bokeh fireflies
+    // glass-token synced: twilight emerald-indigo wash + lime/amber/cream bokeh fireflies
     const grads = ensureGradCache(isLight);
     ctx.fillStyle = grads.fireflyWashGrad;
     ctx.fillRect(0, 0, width, height);
@@ -1277,7 +1277,7 @@
       const fy = f.y - py * 12 * f.depth;
       ctx.globalAlpha = pulse * (isLight ? 0.80 : 0.96);
       ctx.drawImage(sprites[f.tone], fx - sz / 2, fy - sz / 2, sz, sz);
-      // Warm luminous pinpoint core (dy-rust 3-layer firefly feel)
+      // Warm luminous pinpoint core (glass-token 3-layer firefly feel)
       ctx.fillStyle = isLight ? "rgba(180, 83, 9, 0.90)" : "rgba(254, 249, 195, 0.98)";
       ctx.beginPath();
       ctx.arc(fx, fy, 1.5 + pulse * 1.2, 0, Math.PI * 2);
@@ -1332,7 +1332,7 @@
 
   function drawSnow(isLight) {
     const grads = ensureGradCache(isLight);
-    // dy-rust synced: winter mist top wash & undulating snow drift along bottom
+    // glass-token synced: winter mist top wash & undulating snow drift along bottom
     ctx.fillStyle = grads.snowMistGrad;
     ctx.fillRect(0, 0, width, height * 0.62);
 
@@ -1498,6 +1498,7 @@
   }
 
   function shouldAnimate() {
+    if (powerSaver) return false;
     const hasTransient = ripples.length > 0 || transitionAlpha > 0;
     return (!paused && theme !== "None" && !document.hidden && !reducedMotionQuery.matches && canvas !== null) ||
       (hasTransient && !document.hidden && !reducedMotionQuery.matches && canvas !== null);
@@ -1605,7 +1606,10 @@
         py = 0;
         ripples = [];
         transitionAlpha = 0;
+        stopLoop();
         renderSingleFrame();
+      } else {
+        startLoop();
       }
     },
     triggerRipple(x, y) {

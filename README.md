@@ -20,19 +20,18 @@ Bộ giao diện Chrome phong cách kính mờ hiện đại gồm **3 theme khu
 
 ## Thành phần
 
-- `theme-obsidian/` — Giao diện tối kính Obsidian (**v2.2.2**)
-- `theme-aurora/` — Giao diện Đêm Cực Quang xanh tím (**v2.2.2**)
-- `theme-daylight/` — Giao diện Kính Sáng ban ngày (**v2.2.2**)
-- `newtab-extension/` — Trang Tab Mới Liquid Glass (**v2.5.2**, `minimum_chrome_version: "114"`)
+- `theme-obsidian/` — Giao diện tối kính Obsidian (**v2.2.3**)
+- `theme-aurora/` — Giao diện Đêm Cực Quang xanh tím (**v2.2.3**)
+- `theme-daylight/` — Giao diện Kính Sáng ban ngày (**v2.2.3**)
+- `newtab-extension/` — Trang Tab Mới Liquid Glass (**v3.0.1**, `minimum_chrome_version: "114"`)
 
-## Tính năng nổi bật (New Tab v2.5.2)
+## Tính năng nổi bật (New Tab v3.0.1)
 
-- **10 hiệu ứng nền động mượt** (`Sóng mây`, `Cực quang`, `Ngân hà sao`, `Đom đóm`, `Bong bóng kính`, `Mưa kính`, `Tuyết rơi`, `Hoa đào`, `Lá vàng`, `Nắng ấm`) + `Tắt nền`, 5 phối màu mesh và 3 tông kính (+ theo hệ thống).
-- Đồng hồ kính gradient, thẻ lối tắt nghiêng 3D nhẹ, ghi chú nhanh và hẹn giờ Pomodoro (`Alt + P`) kèm bộ hẹn giờ đúng hạn kết thúc.
-- Bảng lệnh nhanh Spotlight (`Ctrl + K`), chế độ tập trung Zen (`Z`), công tắc **Tạm dừng nền động** và **Tiết kiệm pin** trong Cài đặt.
-- Phân biệt chuẩn URL vs từ khóa tìm kiếm: `3.14`, `node.js`, `app.py` tự chuyển sang tìm kiếm; hỗ trợ thêm & mở thẳng địa chỉ cục bộ như `localhost:3000`, `127.0.0.1:8080`, `nas.local:5000` (`http://`).
-- Nhập dấu trang Chrome 1 chạm (quyền `bookmarks` chỉ xin khi người dùng bấm nút), sao lưu/khôi phục JSON, cảnh báo rõ toàn bộ dữ liệu bị xóa trước khi bấm **Mặc định**.
-- 3 bộ theme **`v2.2.2`** đã dọn các khóa màu thừa không còn được Chromium đọc và nâng `images/theme_toolbar.png` lên **`1920×256`** chuyển màu liền mạch (bỏ vạch sáng đáy gây đường kẻ thừa dưới thanh dấu trang).
+- **3 kiểu đồng hồ:** số ngang mặc định, **đồng hồ kim kính mờ (SVG)** và số xếp chồng đậm.
+- **Tiêu điểm hôm nay** (1 dòng sửa trực tiếp, tự xoay 12 câu trích dẫn ngoại tuyến khi để trống) và **danh sách Việc làm (Mini Todo)** ngay trong thẻ Ghi chú (kèm sao lưu/nhập JSON `v3`).
+- Tùy chọn biểu tượng lối tắt **màu pastel** (mặc định) hoặc **biểu tượng web thật (qua Google)** — đã chặn gửi tên miền có dấu chấm cuối và các đuôi nội bộ (`.lan`, `.internal`, `.home.arpa`, `.localdomain`, `.corp`, `.test`, `.onion`...).
+- **10 hiệu ứng nền động mượt** + `Tắt nền`, 5 phối màu mesh, 3 tông kính (+ theo hệ thống), bảng lệnh `Ctrl + K`, chế độ Zen (`Z`), Pomodoro (`Alt + P`) có khóa đồng bộ đa tab.
+- **Gia cố bảo mật & quyền riêng tư (`v3.0.1`):** dữ liệu mẫu khởi tạo trung tính (không chứa liên kết cá nhân), kiểm tra định dạng/kích thước/pixel trước và sau giải mã ảnh nền, chặn URL chứa `user@host`, tắt hẳn vòng lặp `RAF` khi bật Tiết kiệm pin, sửa nháy `theme-init.js` và siết nhập JSON/đặt lại dữ liệu.
 
 ## Cài đặt nhanh
 

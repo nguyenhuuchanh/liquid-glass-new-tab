@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Chrome Liquid Glass — New Tab",
-  "version": "2.5.2",
+  "version": "3.0.1",
   "minimum_chrome_version": "114",
   "offline_enabled": true,
-  "description": "Trang Tab Mới Liquid Glass — 10 nền động mượt, 3 tông kính, đồng hồ, lối tắt 3D, ghi chú nhanh, Pomodoro & bảng lệnh Ctrl+K.",
+  "description": "Tab Mới Liquid Glass — 3 kiểu đồng hồ, tiêu điểm ngày, ghi chú & việc làm, favicon, Pomodoro, 10 nền động & bảng lệnh Ctrl+K.",
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },

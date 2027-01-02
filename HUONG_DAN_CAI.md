@@ -31,7 +31,7 @@ Bộ **Chrome Liquid Glass** gồm 3 Theme khung trên Chrome và 1 tiện ích 
 - **`Ctrl + K`**: mở **Bảng lệnh Spotlight** — gõ tìm lối tắt, đổi tông kính, đổi hiệu ứng nền, bật/tắt Zen, bật/tắt Pomodoro, nhập dấu trang, xuất JSON.
 - **`Z`** *(hoặc nút `Zen` góc phải)*: bật/tắt **Chế độ tập trung Zen** (ẩn bớt lối tắt & ghi chú, chỉ giữ đồng hồ lớn + tìm kiếm + Pomodoro).
 - **`Alt + P`**: bật/tắt nhanh đồng hồ đếm ngược **Pomodoro**.
-- **`/`**: nhảy nhanh vào ô tìm kiếm. Nhập tên miền (ví dụ `haui.edu.vn`, `localhost:3000`, `nas.local:5000`) + Enter để mở thẳng; các truy vấn số hay tên tệp mã (`3.14`, `node.js`) sẽ tự động tìm trên công cụ tìm kiếm thay vì hiểu nhầm là URL.
+- **`/`**: nhảy nhanh vào ô tìm kiếm. Nhập tên miền (ví dụ `example.org`, `localhost:3000`, `nas.local:5000`) + Enter để mở thẳng; các truy vấn số hay tên tệp mã (`3.14`, `node.js`) sẽ tự động tìm trên công cụ tìm kiếm thay vì hiểu nhầm là URL.
 - **Nhập dấu trang Chrome thật 1 chạm:** vào **Cài đặt (bánh răng)** → **Nhập dấu trang Chrome** (hoặc trong hộp thoại **Thêm lối tắt** → **Nhập từ Chrome**). Quyền `bookmarks` chỉ được xin khi bạn chủ động bấm nút này.
 - **Gợi ý nhanh 1 chạm:** trong **Thêm lối tắt** có sẵn nút `ChatGPT`, `TikTok`, `Claude`, `Gmail`, `Google Drive`, `SoundCloud`, `Google Dịch`, `Shopee`.
 - **Gỡ bỏ:** Khung trên tại `chrome://settings/appearance` → *Đặt lại về mặc định*; Tab Mới tại `chrome://extensions/` → *Xóa*. Không xóa/di chuyển thư mục khi tiện ích đang nạp.

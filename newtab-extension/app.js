@@ -7,6 +7,8 @@
     NOTES: "clg_notes",
     WALLPAPER: "clg_wallpaper",
     FOCUS: "clg_focus",
+    DAILY_FOCUS: "clg_daily_focus",
+    TODOS: "clg_todos",
   };
 
   const RING_CIRCUMFERENCE = 2 * Math.PI * 37;
@@ -18,7 +20,41 @@
   const MAX_BACKUP_BYTES = 2 * 1024 * 1024;
   const MAX_BACKUP_SHORTCUTS = 200;
   const MAX_BACKUP_NOTES_CHARS = 50000;
+  const MAX_WALLPAPER_BYTES = 15 * 1024 * 1024;
+  const MAX_WALLPAPER_EDGE = 16000;
+  const MAX_WALLPAPER_PIXELS = 40_000_000;
+  const SAFE_WALLPAPER_MIME_RE = /^image\/(?:jpeg|png|webp)$/i;
+  const MAX_TODOS = 30;
+  const MAX_TODO_CHARS = 120;
+  const MAX_BACKUP_TODOS = 100;
+  const MAX_DAILY_FOCUS_CHARS = 100;
   const SAFE_WALLPAPER_RE = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+
+  const CLOCK_STYLES = [
+    { id: "digital", label: "Số ngang", keywords: "digital clock so ngang dong ho mac dinh" },
+    { id: "analog", label: "Kim SVG", keywords: "analog clock kim svg tron dong ho" },
+    { id: "stacked", label: "Xếp dọc", keywords: "stacked vertical clock xep doc man hinh khoa" },
+  ];
+
+  const SHORTCUT_ICON_STYLES = [
+    { id: "pastel", label: "Biểu tượng pastel" },
+    { id: "favicon", label: "Biểu tượng web (qua Google)" },
+  ];
+
+  const DAILY_QUOTES = [
+    "Kiên nhẫn một chút mỗi ngày, kết quả lớn tự đến.",
+    "Tập trung 25 phút thật sâu hơn 2 giờ vừa học vừa lướt.",
+    "Hiểu bản chất một bài khó đáng giá hơn chép mười lời giải.",
+    "Mỗi hệ thống lớn đều bắt đầu từ một bước nhỏ vững chắc.",
+    "Hôm nay làm xong việc quan trọng nhất trước đã.",
+    "Không cần vội hoàn hảo, chỉ cần đều đặn tiến lên.",
+    "Ghi chép gọn hôm nay, nhẹ đầu mùa thi ngày mai.",
+    "Tắt thông báo một lúc để nghe rõ suy nghĩ của chính mình.",
+    "Sai một bước khi thử nghiệm là cách nhanh nhất để nhớ lâu.",
+    "Nghỉ ngơi đúng lúc giúp đầu óc giữ phong độ cả ngày.",
+    "Chia nhỏ mục tiêu lớn thành những việc làm được ngay.",
+    "Cứ bắt đầu 5 phút thôi, đà học tập sẽ tự cuốn theo.",
+  ];
 
   const SKINS = [
     { id: "obsidian", label: "Đen Obsidian", shortLabel: "Obsidian" },
@@ -102,10 +138,14 @@
     skin: "obsidian",
     ambient: "CloudWaves",
     meshPreset: "default",
+    clockStyle: "digital",
+    shortcutIconStyle: "pastel",
+    notesView: "notes",
+    showDailyFocus: true,
     motionPaused: false,
     zenMode: false,
     searchEngine: "google",
-    userName: "Chanh",
+    userName: "",
     showSeconds: false,
     showWidgets: true,
     powerSaver: false,
@@ -116,14 +156,14 @@
   const DEFAULT_SHORTCUTS = [
     { id: "yt", title: "YouTube", url: "https://www.youtube.com", category: "Giải trí", icon: "play", color: "#ef4444" },
     { id: "fb", title: "Facebook", url: "https://www.facebook.com", category: "Giải trí", icon: "users", color: "#3b82f6" },
-    { id: "haui", title: "ĐH Công nghiệp HaUI", url: "https://www.haui.edu.vn", category: "Học tập", icon: "graduation", color: "#f59e0b" },
+    { id: "gs", title: "Google Scholar", url: "https://scholar.google.com", category: "Học tập", icon: "graduation", color: "#f59e0b" },
     { id: "nb", title: "NotebookLM", url: "https://notebooklm.google.com", category: "AI & Code", icon: "sparkles", color: "#38bdf8" },
     { id: "gem", title: "Gemini", url: "https://gemini.google.com", category: "AI & Code", icon: "cpu", color: "#818cf8" },
-    { id: "sfl", title: "Trường Ngoại ngữ", url: "https://sfl.haui.edu.vn", category: "Học tập", icon: "book", color: "#f43f5e" },
+    { id: "gd", title: "Google Drive", url: "https://drive.google.com", category: "Học tập", icon: "folder", color: "#0ea5e9" },
     { id: "gh", title: "GitHub", url: "https://github.com", category: "AI & Code", icon: "code", color: "#94a3b8" },
-    { id: "pp", title: "PayPal", url: "https://www.paypal.com", category: "Tiện ích", icon: "wallet", color: "#0ea5e9" },
-    { id: "fv", title: "Fiverr Gigs", url: "https://www.fiverr.com", category: "Tiện ích", icon: "briefcase", color: "#22c55e" },
-    { id: "tm", title: "Temp Mail", url: "https://temp-mail.org", category: "Tiện ích", icon: "mail", color: "#14b8a6" },
+    { id: "gpt", title: "ChatGPT", url: "https://chatgpt.com", category: "AI & Code", icon: "sparkles", color: "#14b8a6" },
+    { id: "tr", title: "Google Dịch", url: "https://translate.google.com", category: "Học tập", icon: "globe", color: "#22c55e" },
+    { id: "wk", title: "Wikipedia", url: "https://vi.wikipedia.org", category: "Tiện ích", icon: "book", color: "#a855f7" },
   ];
 
   const todayKey = () => {
@@ -180,6 +220,8 @@
     globe: ["M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z", "M2 12h20", "M12 2a15 15 0 0 1 0 20", "M12 2a15 15 0 0 0 0 20"],
     folder: ["M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"],
     timer: ["M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16z", "M12 9v4l2.5 2.5", "M9 2h6"],
+    clock: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z", "M12 7v5l3 2"],
+    target: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z", "M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", "M12 12h.01"],
   };
 
   function createSvgIcon(name) {
@@ -283,6 +325,7 @@
         if (extra.dimPct !== undefined) localStorage.setItem("clg_dim", String(extra.dimPct));
         if (extra.userName !== undefined) localStorage.setItem("clg_user_name", String(extra.userName));
         if (extra.meshPreset !== undefined) localStorage.setItem("clg_mesh", String(extra.meshPreset));
+        if (extra.clockStyle !== undefined) localStorage.setItem("clg_clock_style", String(extra.clockStyle));
       } catch {
         // Ignore
       }
@@ -329,6 +372,7 @@
     try {
       const parsed = new URL(candidate);
       if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+      if (parsed.username || parsed.password) return null;
       return parsed.href;
     } catch {
       return null;
@@ -368,6 +412,50 @@
     }
   }
 
+  function faviconHostForUrl(url) {
+    try {
+      const parsed = new URL(url);
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+      const host = parsed.hostname.toLowerCase().replace(/\.+$/, "");
+      if (!host || host === "localhost" || host.endsWith(".localhost")) {
+        return null;
+      }
+      if (/\.(?:local|lan|internal|home\.arpa|localdomain|home|corp|intranet|priv|private|test|invalid|example|onion)$/.test(host)) {
+        return null;
+      }
+      if (host.startsWith("[") || /^[0-9.]+$/.test(host) || !host.includes(".")) {
+        return null;
+      }
+      return host;
+    } catch {
+      return null;
+    }
+  }
+
+  function getDailyQuote() {
+    const now = new Date();
+    const start = new Date(now.getFullYear(), 0, 0);
+    const dayOfYear = Math.floor((now - start) / 86_400_000);
+    return DAILY_QUOTES[((dayOfYear % DAILY_QUOTES.length) + DAILY_QUOTES.length) % DAILY_QUOTES.length];
+  }
+
+  function cleanTodoList(raw, limit = MAX_TODOS) {
+    if (!Array.isArray(raw)) return [];
+    const seen = new Set();
+    const out = [];
+    for (const item of raw) {
+      if (out.length >= limit) break;
+      if (!item || typeof item !== "object") continue;
+      const text = String(item.text || "").trim().slice(0, MAX_TODO_CHARS);
+      if (!text) continue;
+      let id = typeof item.id === "string" && item.id ? item.id.slice(0, 48) : `td_${escapeId()}`;
+      if (seen.has(id)) id = `td_${escapeId()}`.slice(0, 48);
+      seen.add(id);
+      out.push({ id, text, done: Boolean(item.done) });
+    }
+    return out;
+  }
+
   function hexToRgba(hex, alpha) {
     const clean = /^#[0-9a-f]{6}$/i.test(hex) ? hex.slice(1) : "38bdf8";
     const r = parseInt(clean.slice(0, 2), 16);
@@ -404,7 +492,10 @@
   }
 
   function clampNumber(value, fallback, max) {
-    const n = Number(value ?? fallback);
+    if (value === null || value === undefined || value === "" || typeof value === "boolean") {
+      return fallback;
+    }
+    const n = typeof value === "number" ? value : Number(String(value).trim());
     return Number.isFinite(n) ? Math.min(max, Math.max(0, n)) : fallback;
   }
 
@@ -554,6 +645,10 @@
   let settings = { ...DEFAULT_SETTINGS };
   let shortcuts = DEFAULT_SHORTCUTS.map((s) => ({ ...s }));
   let focusState = { ...DEFAULT_FOCUS };
+  let dailyFocus = "";
+  let todos = [];
+  let isEditingDailyFocus = false;
+  let dailyFocusCancelFlag = false;
   let activeCategory = "Tất cả";
   let editingShortcutId = null;
   let pickedIcon = "globe";
@@ -579,9 +674,24 @@
     els.btnCycleSkin = document.getElementById("btn-cycle-skin");
     els.btnCycleAmbient = document.getElementById("btn-cycle-ambient");
     els.btnSettings = document.getElementById("btn-settings");
+    els.clockWrap = document.getElementById("clock-wrap");
     els.clockTime = document.getElementById("clock-time");
+    els.clockStacked = document.getElementById("clock-stacked");
+    els.clockStackHh = document.getElementById("clock-stack-hh");
+    els.clockStackMm = document.getElementById("clock-stack-mm");
+    els.clockAnalog = document.getElementById("clock-analog");
+    els.analogTicks = document.getElementById("analog-ticks");
+    els.analogHandHour = document.getElementById("analog-hand-hour");
+    els.analogHandMinute = document.getElementById("analog-hand-minute");
+    els.analogHandSecond = document.getElementById("analog-hand-second");
     els.clockSeconds = document.getElementById("clock-seconds");
     els.greetingText = document.getElementById("greeting-text");
+    els.dailyFocusWrap = document.getElementById("daily-focus-wrap");
+    els.dailyFocusBtn = document.getElementById("daily-focus-btn");
+    els.dailyFocusIcon = document.getElementById("daily-focus-icon");
+    els.dailyFocusText = document.getElementById("daily-focus-text");
+    els.dailyFocusEditHint = document.getElementById("daily-focus-edit-hint");
+    els.dailyFocusInput = document.getElementById("daily-focus-input");
     els.searchForm = document.getElementById("search-form");
     els.searchIconSlot = document.getElementById("search-icon-slot");
     els.searchInput = document.getElementById("search-input");
@@ -592,10 +702,22 @@
     els.shortcutsGrid = document.getElementById("shortcuts-grid");
     els.shortcutsEmpty = document.getElementById("shortcuts-empty");
     els.widgetsRow = document.getElementById("widgets-row");
+    els.tabNotes = document.getElementById("tab-notes");
+    els.tabTodo = document.getElementById("tab-todo");
+    els.notesActions = document.getElementById("notes-actions");
+    els.todoActions = document.getElementById("todo-actions");
+    els.notesPane = document.getElementById("notes-pane");
+    els.todoPane = document.getElementById("todo-pane");
     els.notesInput = document.getElementById("quick-notes");
     els.notesCount = document.getElementById("notes-count");
     els.btnCopyNotes = document.getElementById("btn-copy-notes");
     els.btnClearNotes = document.getElementById("btn-clear-notes");
+    els.todoCount = document.getElementById("todo-count");
+    els.btnClearDoneTodos = document.getElementById("btn-clear-done-todos");
+    els.todoForm = document.getElementById("todo-form");
+    els.todoInput = document.getElementById("todo-input");
+    els.todoList = document.getElementById("todo-list");
+    els.todoEmpty = document.getElementById("todo-empty");
     els.focusCard = document.getElementById("focus-card");
     els.focusRingSvg = document.getElementById("focus-ring-svg");
     els.focusRingGlow = document.getElementById("focus-ring-glow");
@@ -611,6 +733,8 @@
     els.skinOptions = document.getElementById("skin-options");
     els.ambientOptions = document.getElementById("ambient-options");
     els.meshOptions = document.getElementById("mesh-options");
+    els.clockStyleOptions = document.getElementById("clock-style-options");
+    els.shortcutIconOptions = document.getElementById("shortcut-icon-options");
     els.wallpaperFile = document.getElementById("wallpaper-file");
     els.btnClearWallpaper = document.getElementById("btn-clear-wallpaper");
     els.blurRange = document.getElementById("blur-range");
@@ -619,6 +743,7 @@
     els.dimOutput = document.getElementById("dim-output");
     els.settingUserName = document.getElementById("setting-user-name");
     els.toggleSeconds = document.getElementById("toggle-seconds");
+    els.toggleDailyFocus = document.getElementById("toggle-daily-focus");
     els.toggleWidgets = document.getElementById("toggle-widgets");
     els.toggleMotionPaused = document.getElementById("toggle-motion-paused");
     els.togglePowerSaver = document.getElementById("toggle-power-saver");
@@ -707,6 +832,10 @@
     els.btnCloseBookmarks.appendChild(createSvgIcon("x"));
     els.btnCopyNotes.appendChild(createSvgIcon("copy"));
     els.btnClearNotes.appendChild(createSvgIcon("trash"));
+    if (els.btnClearDoneTodos) els.btnClearDoneTodos.appendChild(createSvgIcon("trash"));
+    if (els.dailyFocusIcon) els.dailyFocusIcon.appendChild(createSvgIcon("target"));
+    if (els.dailyFocusEditHint) els.dailyFocusEditHint.appendChild(createSvgIcon("edit"));
+    hydrateAnalogTicks();
 
     els.btnZen.replaceChildren(createSvgIcon("zen"));
     const zenLabel = document.createElement("span");
@@ -717,6 +846,25 @@
     for (const span of document.querySelectorAll("[data-icon]")) {
       span.appendChild(createSvgIcon(span.dataset.icon));
     }
+  }
+
+  function hydrateAnalogTicks() {
+    if (!els.analogTicks || els.analogTicks.children.length > 0) return;
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 12; i++) {
+      const major = i % 3 === 0;
+      const angle = (i * 30 * Math.PI) / 180;
+      const rOuter = 47;
+      const rInner = major ? 39 : 42.5;
+      const line = document.createElementNS(SVG_NS, "line");
+      line.setAttribute("x1", (64 + Math.sin(angle) * rInner).toFixed(2));
+      line.setAttribute("y1", (64 - Math.cos(angle) * rInner).toFixed(2));
+      line.setAttribute("x2", (64 + Math.sin(angle) * rOuter).toFixed(2));
+      line.setAttribute("y2", (64 - Math.cos(angle) * rOuter).toFixed(2));
+      line.setAttribute("class", major ? "analog-tick analog-tick-major" : "analog-tick");
+      frag.appendChild(line);
+    }
+    els.analogTicks.appendChild(frag);
   }
 
   function schemeForSkin(skinId) {
@@ -736,6 +884,11 @@
     if (meta) meta.content = scheme;
     document.documentElement.dataset.skin = settings.skin;
     document.documentElement.dataset.mesh = settings.meshPreset || "default";
+    const clockStyle = CLOCK_STYLES.some((c) => c.id === settings.clockStyle)
+      ? settings.clockStyle
+      : "digital";
+    settings.clockStyle = clockStyle;
+    document.documentElement.dataset.clockStyle = clockStyle;
     if (settings.powerSaver) {
       document.documentElement.dataset.powerSaver = "1";
     } else {
@@ -746,6 +899,7 @@
       dimPct: settings.dimPct,
       userName: settings.userName,
       meshPreset: settings.meshPreset || "default",
+      clockStyle,
     });
 
     document.documentElement.style.setProperty("--blur-strength", `${settings.blurPx}px`);
@@ -756,12 +910,16 @@
     els.dimOutput.textContent = `${settings.dimPct}%`;
     els.settingUserName.value = settings.userName;
     els.toggleSeconds.checked = settings.showSeconds;
+    if (els.toggleDailyFocus) els.toggleDailyFocus.checked = settings.showDailyFocus !== false;
     els.toggleWidgets.checked = settings.showWidgets;
     if (els.toggleMotionPaused) els.toggleMotionPaused.checked = Boolean(settings.motionPaused);
     els.togglePowerSaver.checked = settings.powerSaver;
     document.body.classList.toggle("power-saver", settings.powerSaver);
-    els.clockSeconds.hidden = !settings.showSeconds;
+    els.clockSeconds.hidden = !settings.showSeconds || clockStyle === "analog";
+    if (els.analogHandSecond) els.analogHandSecond.hidden = !settings.showSeconds;
+    if (els.dailyFocusWrap) els.dailyFocusWrap.hidden = settings.showDailyFocus === false;
     els.widgetsRow.hidden = !settings.showWidgets;
+    applyNotesView();
 
     const motionOff = settings.motionPaused || settings.ambient === "None" || reducedMotionQuery.matches;
     document.body.classList.toggle("motion-paused", motionOff);
@@ -844,6 +1002,26 @@
     const mm = String(now.getMinutes()).padStart(2, "0");
     const ss = String(now.getSeconds()).padStart(2, "0");
     setText(els.clockTime, `${hh}:${mm}`);
+    if (els.clockStackHh) setText(els.clockStackHh, hh);
+    if (els.clockStackMm) setText(els.clockStackMm, mm);
+    const hNum = now.getHours();
+    const mNum = now.getMinutes();
+    const sNum = now.getSeconds();
+    if (els.analogHandHour && els.analogHandMinute) {
+      const hourDeg = ((hNum % 12) * 30 + mNum * 0.5).toFixed(2);
+      const minDeg = (mNum * 6 + (settings.showSeconds ? sNum * 0.1 : 0)).toFixed(2);
+      els.analogHandHour.setAttribute("transform", `rotate(${hourDeg} 64 64)`);
+      els.analogHandMinute.setAttribute("transform", `rotate(${minDeg} 64 64)`);
+    }
+    if (els.analogHandSecond) {
+      els.analogHandSecond.hidden = !settings.showSeconds;
+      if (settings.showSeconds) {
+        els.analogHandSecond.setAttribute("transform", `rotate(${(sNum * 6).toFixed(1)} 64 64)`);
+      }
+    }
+    if (els.clockWrap) {
+      els.clockWrap.setAttribute("aria-label", `Bây giờ là ${hh}:${mm}${settings.showSeconds ? `:${ss}` : ""}`);
+    }
     const dtKey = settings.showSeconds ? `${hh}:${mm}:${ss}` : `${hh}:${mm}`;
     if (dtKey !== lastClockDatetimeKey) {
       lastClockDatetimeKey = dtKey;
@@ -856,7 +1034,7 @@
     const formattedDate = dateFormatter.format(now);
     setText(els.dateText, formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1));
 
-    const h = now.getHours();
+    const h = hNum;
     const period =
       h < 5
         ? "Khuya rồi"
@@ -867,6 +1045,49 @@
             : "Chào buổi tối";
     const cleanName = settings.userName.trim();
     setText(els.greetingText, cleanName ? `${period}, ${cleanName}` : period);
+    renderDailyFocus();
+  }
+
+  function renderDailyFocus() {
+    if (!els.dailyFocusWrap || !els.dailyFocusBtn || !els.dailyFocusText) return;
+    els.dailyFocusWrap.hidden = settings.showDailyFocus === false;
+    if (isEditingDailyFocus) return;
+    const custom = dailyFocus.trim();
+    if (custom) {
+      setText(els.dailyFocusText, custom);
+      els.dailyFocusBtn.classList.add("is-custom");
+      els.dailyFocusBtn.title = "Tiêu điểm hôm nay — nhấn để sửa";
+    } else {
+      setText(els.dailyFocusText, getDailyQuote());
+      els.dailyFocusBtn.classList.remove("is-custom");
+      els.dailyFocusBtn.title = "Nhấn để đặt tiêu điểm riêng cho hôm nay";
+    }
+  }
+
+  function beginEditDailyFocus() {
+    if (!els.dailyFocusInput || !els.dailyFocusBtn) return;
+    isEditingDailyFocus = true;
+    dailyFocusCancelFlag = false;
+    els.dailyFocusBtn.hidden = true;
+    els.dailyFocusInput.hidden = false;
+    els.dailyFocusInput.value = dailyFocus;
+    els.dailyFocusInput.focus();
+    els.dailyFocusInput.select();
+  }
+
+  async function endEditDailyFocus(shouldSave, restoreFocus = true) {
+    if (!isEditingDailyFocus) return;
+    isEditingDailyFocus = false;
+    const nextVal = shouldSave ? els.dailyFocusInput.value.trim().slice(0, MAX_DAILY_FOCUS_CHARS) : dailyFocus;
+    els.dailyFocusInput.hidden = true;
+    els.dailyFocusBtn.hidden = false;
+    if (shouldSave && nextVal !== dailyFocus) {
+      dailyFocus = nextVal;
+      await StorageAdapter.set(STORAGE_KEYS.DAILY_FOCUS, dailyFocus);
+      showToast(dailyFocus ? "Đã lưu tiêu điểm hôm nay" : "Đã quay về câu nói gợi ý");
+    }
+    renderDailyFocus();
+    if (restoreFocus) els.dailyFocusBtn.focus({ preventScroll: true });
   }
 
   function renderEnginePills() {
@@ -984,7 +1205,30 @@
       badge.className = "shortcut-badge";
       badge.style.background = hexToRgba(item.color, 0.22);
       badge.style.color = item.color;
-      badge.appendChild(createSvgIcon(item.icon));
+      const favHost = settings.shortcutIconStyle === "favicon" ? faviconHostForUrl(item.url) : null;
+      if (favHost) {
+        badge.classList.add("is-favicon");
+        const img = document.createElement("img");
+        img.className = "shortcut-favicon";
+        img.src = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(favHost)}&sz=64`;
+        img.setAttribute("referrerpolicy", "no-referrer");
+        img.setAttribute("loading", "lazy");
+        img.alt = "";
+        img.width = 22;
+        img.height = 22;
+        const fallbackToSvg = () => {
+          if (!badge.isConnected && img.parentNode !== badge) return;
+          badge.classList.remove("is-favicon");
+          badge.replaceChildren(createSvgIcon(item.icon));
+        };
+        img.addEventListener("error", fallbackToSvg, { once: true });
+        img.addEventListener("load", () => {
+          if (img.naturalWidth === 0) fallbackToSvg();
+        }, { once: true });
+        badge.appendChild(img);
+      } else {
+        badge.appendChild(createSvgIcon(item.icon));
+      }
       top.appendChild(badge);
 
       const textWrap = document.createElement("div");
@@ -1080,6 +1324,45 @@
         meshFrag.appendChild(btn);
       }
       replaceKeepingFocus(els.meshOptions, meshFrag);
+    }
+
+    if (els.clockStyleOptions) {
+      const clockFrag = document.createDocumentFragment();
+      for (const cs of CLOCK_STYLES) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = cs.label;
+        btn.setAttribute("aria-pressed", String((settings.clockStyle || "digital") === cs.id));
+        btn.addEventListener("click", async () => {
+          settings.clockStyle = cs.id;
+          applySkinAndVisuals();
+          updateClock();
+          await StorageAdapter.set(STORAGE_KEYS.SETTINGS, settings);
+        });
+        clockFrag.appendChild(btn);
+      }
+      replaceKeepingFocus(els.clockStyleOptions, clockFrag);
+    }
+
+    if (els.shortcutIconOptions) {
+      const iconOptFrag = document.createDocumentFragment();
+      for (const opt of SHORTCUT_ICON_STYLES) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = opt.label;
+        btn.setAttribute("aria-pressed", String((settings.shortcutIconStyle || "pastel") === opt.id));
+        btn.addEventListener("click", async () => {
+          if (settings.shortcutIconStyle === opt.id) return;
+          settings.shortcutIconStyle = opt.id;
+          renderSettingsOptions();
+          renderShortcuts();
+          await StorageAdapter.set(STORAGE_KEYS.SETTINGS, settings);
+        });
+        iconOptFrag.appendChild(btn);
+      }
+      replaceKeepingFocus(els.shortcutIconOptions, iconOptFrag);
     }
   }
 
@@ -1186,7 +1469,7 @@
       return;
     }
     if (!validUrl) {
-      els.scError.textContent = "URL không hợp lệ. Ví dụ: haui.edu.vn hoặc localhost:3000.";
+      els.scError.textContent = "URL không hợp lệ. Ví dụ: example.com hoặc localhost:3000.";
       els.scError.hidden = false;
       els.scUrl.focus();
       return;
@@ -1267,7 +1550,7 @@
           settings.skin = "obsidian";
           applySkinAndVisuals();
           await StorageAdapter.set(STORAGE_KEYS.SETTINGS, settings);
-          showToast("Tông kính: Đen Obsidian");
+          showToast("Tông kính: Đen Obsidian · khung trên đổi riêng ở Chrome");
         },
       },
       {
@@ -1281,7 +1564,7 @@
           settings.skin = "aurora";
           applySkinAndVisuals();
           await StorageAdapter.set(STORAGE_KEYS.SETTINGS, settings);
-          showToast("Tông kính: Đêm Cực Quang");
+          showToast("Tông kính: Đêm Cực Quang · khung trên đổi riêng ở Chrome");
         },
       },
       {
@@ -1295,7 +1578,7 @@
           settings.skin = "daylight";
           applySkinAndVisuals();
           await StorageAdapter.set(STORAGE_KEYS.SETTINGS, settings);
-          showToast("Tông kính: Kính Sáng");
+          showToast("Tông kính: Kính Sáng · khung trên đổi riêng ở Chrome");
         },
       },
       {
@@ -1400,6 +1683,21 @@
           showToast("Hiệu ứng nền: Sóng mây");
         },
       },
+      ...CLOCK_STYLES.map((cs) => ({
+        id: `clock-${cs.id}`,
+        title: `Kiểu đồng hồ: ${cs.label}`,
+        sub: "Đổi cách hiển thị đồng hồ chính",
+        tag: "Đồng hồ",
+        keywords: cs.keywords,
+        icon: "clock",
+        run: async () => {
+          settings.clockStyle = cs.id;
+          applySkinAndVisuals();
+          updateClock();
+          await StorageAdapter.set(STORAGE_KEYS.SETTINGS, settings);
+          showToast(`Kiểu đồng hồ: ${cs.label}`);
+        },
+      })),
       ...MESH_PRESETS.map((mesh) => ({
         id: `mesh-${mesh.id}`,
         title: `Phối màu nền: ${mesh.label}`,
@@ -1673,10 +1971,17 @@
       closeTopLayer(els.bookmarksDialog, false);
       return;
     }
+    const room = Math.max(0, MAX_BACKUP_SHORTCUTS - shortcuts.length);
+    const batch = chosen.slice(0, room);
+    if (batch.length === 0) {
+      closeTopLayer(els.bookmarksDialog, false);
+      showToast(`Đã đạt giới hạn ${MAX_BACKUP_SHORTCUTS} lối tắt`, false);
+      return;
+    }
     const palette = ["#38bdf8", "#818cf8", "#22c55e", "#f59e0b", "#f43f5e", "#14b8a6"];
-    chosen.forEach((b, i) => {
+    batch.forEach((b, i) => {
       shortcuts.push({
-        id: escapeId(),
+        id: escapeId().slice(0, 48),
         title: b.title,
         url: b.url,
         category: "Tiện ích",
@@ -1687,7 +1992,7 @@
     await StorageAdapter.set(STORAGE_KEYS.SHORTCUTS, shortcuts);
     runViewTransition(() => renderShortcuts());
     closeTopLayer(els.bookmarksDialog, false);
-    showToast(`Đã nhập ${chosen.length} dấu trang`);
+    showToast(`Đã nhập ${batch.length} dấu trang`);
   }
 
   function applyWallpaper(dataUrl) {
@@ -1711,10 +2016,15 @@
         el.onerror = () => reject(new Error("Không đọc được ảnh"));
         el.src = objectUrl;
       });
+      const nw = img.naturalWidth || img.width;
+      const nh = img.naturalHeight || img.height;
+      if (nw <= 0 || nh <= 0 || nw > MAX_WALLPAPER_EDGE || nh > MAX_WALLPAPER_EDGE || nw * nh > MAX_WALLPAPER_PIXELS) {
+        throw new Error("Kích thước ảnh vượt giới hạn an toàn");
+      }
       const maxEdge = 1920;
-      const scale = Math.min(1, maxEdge / Math.max(img.width, img.height));
-      const w = Math.max(1, Math.round(img.width * scale));
-      const h = Math.max(1, Math.round(img.height * scale));
+      const scale = Math.min(1, maxEdge / Math.max(nw, nh));
+      const w = Math.max(1, Math.round(nw * scale));
+      const h = Math.max(1, Math.round(nh * scale));
       const canvas = document.createElement("canvas");
       canvas.width = w;
       canvas.height = h;
@@ -1726,9 +2036,91 @@
     }
   }
 
-  // Notes
+  // Notes & Mini Todo
   function updateNotesCount() {
     els.notesCount.textContent = `${els.notesInput.value.length} ký tự`;
+  }
+
+  function applyNotesView() {
+    const view = settings.notesView === "todo" ? "todo" : "notes";
+    settings.notesView = view;
+    if (!els.tabNotes || !els.tabTodo || !els.notesPane || !els.todoPane) return;
+    const isTodo = view === "todo";
+    els.tabNotes.setAttribute("aria-selected", String(!isTodo));
+    els.tabTodo.setAttribute("aria-selected", String(isTodo));
+    els.notesPane.hidden = isTodo;
+    els.todoPane.hidden = !isTodo;
+    if (els.notesActions) els.notesActions.hidden = isTodo;
+    if (els.todoActions) els.todoActions.hidden = !isTodo;
+  }
+
+  function renderTodos() {
+    if (!els.todoList || !els.todoCount || !els.todoEmpty) return;
+    const doneCount = todos.filter((t) => t.done).length;
+    setText(els.todoCount, `${doneCount}/${todos.length} xong`);
+    if (els.btnClearDoneTodos) els.btnClearDoneTodos.disabled = doneCount === 0;
+    els.todoEmpty.hidden = todos.length > 0;
+    const frag = document.createDocumentFragment();
+    for (const item of todos) {
+      const li = document.createElement("li");
+      li.className = item.done ? "todo-item is-done" : "todo-item";
+      li.dataset.id = item.id;
+
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.className = "todo-checkbox";
+      cb.id = `todo-cb-${item.id}`;
+      cb.checked = Boolean(item.done);
+      cb.setAttribute("aria-label", item.done ? `Đánh dấu chưa xong: ${item.text}` : `Đánh dấu đã xong: ${item.text}`);
+      cb.addEventListener("change", async () => {
+        item.done = cb.checked;
+        await StorageAdapter.set(STORAGE_KEYS.TODOS, todos);
+        renderTodos();
+      });
+
+      const label = document.createElement("label");
+      label.className = "todo-text";
+      label.setAttribute("for", cb.id);
+      label.textContent = item.text;
+      label.title = item.text;
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "icon-btn todo-delete-btn";
+      delBtn.setAttribute("aria-label", `Xóa việc làm: ${item.text}`);
+      delBtn.title = "Xóa";
+      delBtn.appendChild(createSvgIcon("x"));
+      delBtn.addEventListener("click", async () => {
+        todos = todos.filter((t) => t.id !== item.id);
+        await StorageAdapter.set(STORAGE_KEYS.TODOS, todos);
+        renderTodos();
+      });
+
+      li.appendChild(cb);
+      li.appendChild(label);
+      li.appendChild(delBtn);
+      frag.appendChild(li);
+    }
+    els.todoList.replaceChildren(frag);
+  }
+
+  async function addTodoFromForm(event) {
+    event.preventDefault();
+    const text = els.todoInput.value.trim().slice(0, MAX_TODO_CHARS);
+    if (!text) return;
+    if (todos.length >= MAX_TODOS) {
+      showToast(`Tối đa ${MAX_TODOS} việc làm. Hãy xóa bớt mục đã xong`, false);
+      return;
+    }
+    todos.unshift({
+      id: `td_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+      text,
+      done: false,
+    });
+    els.todoInput.value = "";
+    await StorageAdapter.set(STORAGE_KEYS.TODOS, todos);
+    renderTodos();
+    els.todoInput.focus();
   }
 
   // Pomodoro
@@ -1827,23 +2219,31 @@
     if (rem === 0) {
       focusState.running = false;
       focusState.endTimestamp = null;
-      let alreadyCounted = focusState.lastCompletedEndTs === endTimestamp;
-      if (!alreadyCounted) {
-        try {
-          if (localStorage.getItem(COUNT_CLAIM_KEY) === String(endTimestamp)) {
-            alreadyCounted = true;
-          } else {
-            localStorage.setItem(COUNT_CLAIM_KEY, String(endTimestamp));
+      const claimCount = async () => {
+        let alreadyCounted = focusState.lastCompletedEndTs === endTimestamp;
+        if (!alreadyCounted) {
+          try {
+            if (localStorage.getItem(COUNT_CLAIM_KEY) === String(endTimestamp)) {
+              alreadyCounted = true;
+            } else {
+              localStorage.setItem(COUNT_CLAIM_KEY, String(endTimestamp));
+            }
+          } catch {
+            // Ignore localStorage unavailability
           }
-        } catch {
-          // Ignore localStorage unavailability
         }
+        if (mode !== "break5" && !alreadyCounted) {
+          focusState.completedToday = (focusState.completedToday || 0) + 1;
+        }
+        focusState.lastCompletedEndTs = endTimestamp;
+        await StorageAdapter.set(STORAGE_KEYS.FOCUS, focusState);
+        if (!document.hidden) renderFocus();
+      };
+      if (navigator.locks) {
+        navigator.locks.request("clg-focus-count", claimCount);
+      } else {
+        claimCount();
       }
-      if (mode !== "break5" && !alreadyCounted) {
-        focusState.completedToday = (focusState.completedToday || 0) + 1;
-      }
-      focusState.lastCompletedEndTs = endTimestamp;
-      StorageAdapter.set(STORAGE_KEYS.FOCUS, focusState);
       scheduleClockTick();
       finishFocusSession(endTimestamp, label);
     }
@@ -1933,11 +2333,13 @@
     const notes = await StorageAdapter.get(STORAGE_KEYS.NOTES, "");
     const payload = {
       app: "chrome-liquid-glass",
-      version: 2,
+      version: 3,
       exportedAt: new Date().toISOString(),
       settings,
       shortcuts,
       notes,
+      dailyFocus,
+      todos,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -1962,7 +2364,9 @@
       const hasSettings = Boolean(parsed?.settings) && typeof parsed.settings === "object";
       const hasShortcuts = Array.isArray(parsed?.shortcuts);
       const hasNotes = typeof parsed?.notes === "string";
-      if (!hasSettings && !hasShortcuts && !hasNotes) {
+      const hasDailyFocus = typeof parsed?.dailyFocus === "string";
+      const hasTodos = Array.isArray(parsed?.todos);
+      if (!hasSettings && !hasShortcuts && !hasNotes && !hasDailyFocus && !hasTodos) {
         throw new Error("Dữ liệu không hợp lệ");
       }
       const ok = await askConfirm("Nhập bản sao lưu sẽ ghi đè dữ liệu hiện tại. Bạn có muốn tiếp tục?");
@@ -1971,18 +2375,28 @@
         const skinIds = new Set(SKINS.map((s) => s.id));
         const ambIds = new Set(AMBIENT_THEMES.map((a) => a.id));
         const meshIds = new Set(MESH_PRESETS.map((m) => m.id));
+        const clockIds = new Set(CLOCK_STYLES.map((c) => c.id));
+        const iconStyleIds = new Set(SHORTCUT_ICON_STYLES.map((i) => i.id));
         const engIds = new Set(SEARCH_ENGINES.map((e) => e.id));
         settings = {
           ...DEFAULT_SETTINGS,
           skin: skinIds.has(parsed.settings.skin) ? parsed.settings.skin : DEFAULT_SETTINGS.skin,
           ambient: ambIds.has(parsed.settings.ambient) ? parsed.settings.ambient : DEFAULT_SETTINGS.ambient,
           meshPreset: meshIds.has(parsed.settings.meshPreset) ? parsed.settings.meshPreset : DEFAULT_SETTINGS.meshPreset,
+          clockStyle: clockIds.has(parsed.settings.clockStyle) ? parsed.settings.clockStyle : DEFAULT_SETTINGS.clockStyle,
+          shortcutIconStyle: iconStyleIds.has(parsed.settings.shortcutIconStyle)
+            ? parsed.settings.shortcutIconStyle
+            : DEFAULT_SETTINGS.shortcutIconStyle,
+          notesView: parsed.settings.notesView === "todo" ? "todo" : "notes",
+          showDailyFocus: parsed.settings.showDailyFocus !== false,
           motionPaused: Boolean(parsed.settings.motionPaused),
           zenMode: Boolean(parsed.settings.zenMode),
           searchEngine: engIds.has(parsed.settings.searchEngine)
             ? parsed.settings.searchEngine
             : DEFAULT_SETTINGS.searchEngine,
-          userName: String(parsed.settings.userName || "").slice(0, 30),
+          userName: typeof parsed.settings.userName === "string"
+            ? parsed.settings.userName.slice(0, 30)
+            : DEFAULT_SETTINGS.userName,
           showSeconds: Boolean(parsed.settings.showSeconds),
           showWidgets: parsed.settings.showWidgets !== false,
           powerSaver: Boolean(parsed.settings.powerSaver),
@@ -1998,23 +2412,22 @@
         const seenIds = new Set();
         for (const item of parsed.shortcuts.slice(0, MAX_BACKUP_SHORTCUTS)) {
           const url = safeParseUrl(item?.url);
-          if (!url || !item?.title) continue;
-          let cleanId = typeof item.id === "string" && item.id ? item.id : escapeId();
-          if (seenIds.has(cleanId)) cleanId = escapeId();
+          const cleanTitle = typeof item?.title === "string" ? item.title.trim().slice(0, 40) : "";
+          if (!url || !cleanTitle) continue;
+          let cleanId = typeof item.id === "string" && item.id ? item.id.slice(0, 48) : escapeId().slice(0, 48);
+          if (seenIds.has(cleanId)) cleanId = escapeId().slice(0, 48);
           seenIds.add(cleanId);
           cleaned.push({
             id: cleanId,
-            title: String(item.title).trim().slice(0, 40),
+            title: cleanTitle,
             url,
             category: validCats.has(item.category) ? item.category : "Tiện ích",
             icon: validIcons.has(item.icon) ? item.icon : "globe",
             color: /^#[0-9a-f]{6}$/i.test(item.color) ? item.color : "#38bdf8",
           });
         }
-        if (cleaned.length > 0) {
-          shortcuts = cleaned;
-          await StorageAdapter.set(STORAGE_KEYS.SHORTCUTS, shortcuts);
-        }
+        shortcuts = cleaned;
+        await StorageAdapter.set(STORAGE_KEYS.SHORTCUTS, shortcuts);
       }
       if (hasNotes) {
         const cleanNotes = parsed.notes.slice(0, MAX_BACKUP_NOTES_CHARS);
@@ -2024,9 +2437,18 @@
         updateNotesCount();
         await StorageAdapter.set(STORAGE_KEYS.NOTES, cleanNotes);
       }
+      if (hasDailyFocus) {
+        dailyFocus = parsed.dailyFocus.trim().slice(0, MAX_DAILY_FOCUS_CHARS);
+        await StorageAdapter.set(STORAGE_KEYS.DAILY_FOCUS, dailyFocus);
+      }
+      if (hasTodos) {
+        todos = cleanTodoList(parsed.todos, MAX_BACKUP_TODOS);
+        await StorageAdapter.set(STORAGE_KEYS.TODOS, todos);
+      }
       applySkinAndVisuals();
       renderEnginePills();
       renderShortcuts();
+      renderTodos();
       updateClock();
       scheduleClockTick();
       showToast("Đã nhập bản sao lưu thành công");
@@ -2117,7 +2539,7 @@
       applySkinAndVisuals();
       await StorageAdapter.set(STORAGE_KEYS.SETTINGS, settings);
       const label = SKINS.find((s) => s.id === settings.skin)?.label || settings.skin;
-      showToast(`Tông kính: ${label}`);
+      showToast(`Tông kính: ${label} · khung trên đổi riêng ở Chrome`);
     });
     if (els.btnCycleAmbient) {
       els.btnCycleAmbient.addEventListener("click", async () => {
@@ -2301,6 +2723,55 @@
       showToast("Đã xóa ghi chú");
     });
 
+    if (els.dailyFocusBtn && els.dailyFocusInput) {
+      els.dailyFocusBtn.addEventListener("click", beginEditDailyFocus);
+      els.dailyFocusInput.addEventListener("keydown", (event) => {
+        if (event.isComposing || event.keyCode === 229) return;
+        if (event.key === "Enter") {
+          event.preventDefault();
+          endEditDailyFocus(true);
+        } else if (event.key === "Escape") {
+          event.preventDefault();
+          event.stopPropagation();
+          dailyFocusCancelFlag = true;
+          endEditDailyFocus(false);
+        }
+      });
+      els.dailyFocusInput.addEventListener("blur", () => {
+        if (dailyFocusCancelFlag) {
+          dailyFocusCancelFlag = false;
+          return;
+        }
+        endEditDailyFocus(true, false);
+      });
+    }
+
+    if (els.tabNotes && els.tabTodo) {
+      const switchNotesTab = async (nextView) => {
+        if (settings.notesView === nextView) return;
+        settings.notesView = nextView;
+        applyNotesView();
+        await StorageAdapter.set(STORAGE_KEYS.SETTINGS, settings);
+      };
+      els.tabNotes.addEventListener("click", () => switchNotesTab("notes"));
+      els.tabTodo.addEventListener("click", () => switchNotesTab("todo"));
+    }
+
+    if (els.todoForm) {
+      els.todoForm.addEventListener("submit", addTodoFromForm);
+    }
+
+    if (els.btnClearDoneTodos) {
+      els.btnClearDoneTodos.addEventListener("click", async () => {
+        const doneCount = todos.filter((t) => t.done).length;
+        if (doneCount === 0) return;
+        todos = todos.filter((t) => !t.done);
+        await StorageAdapter.set(STORAGE_KEYS.TODOS, todos);
+        renderTodos();
+        showToast(`Đã xóa ${doneCount} việc đã xong`);
+      });
+    }
+
     els.btnFocusToggle.addEventListener("click", toggleFocusTimer);
     els.btnFocusReset.addEventListener("click", async () => {
       focusState.running = false;
@@ -2315,6 +2786,14 @@
       const file = els.wallpaperFile.files?.[0];
       if (!file) return;
       try {
+        if (!SAFE_WALLPAPER_MIME_RE.test(file.type || "")) {
+          showToast("Chỉ hỗ trợ ảnh JPG, PNG hoặc WebP", false);
+          return;
+        }
+        if (file.size <= 0 || file.size > MAX_WALLPAPER_BYTES) {
+          showToast("Ảnh nền quá lớn (tối đa 15 MB)", false);
+          return;
+        }
         const dataUrl = await resizeImageToDataUrl(file);
         if (dataUrl.length > 4_500_000) {
           showToast("Ảnh hơi lớn, vui lòng chọn ảnh nhỏ hơn", false);
@@ -2370,11 +2849,20 @@
 
     els.toggleSeconds.addEventListener("change", async () => {
       settings.showSeconds = els.toggleSeconds.checked;
-      els.clockSeconds.hidden = !settings.showSeconds;
+      els.clockSeconds.hidden = !settings.showSeconds || settings.clockStyle === "analog";
+      if (els.analogHandSecond) els.analogHandSecond.hidden = !settings.showSeconds;
       updateClock();
       scheduleClockTick();
       await StorageAdapter.set(STORAGE_KEYS.SETTINGS, settings);
     });
+
+    if (els.toggleDailyFocus) {
+      els.toggleDailyFocus.addEventListener("change", async () => {
+        settings.showDailyFocus = els.toggleDailyFocus.checked;
+        renderDailyFocus();
+        await StorageAdapter.set(STORAGE_KEYS.SETTINGS, settings);
+      });
+    }
 
     els.toggleWidgets.addEventListener("change", async () => {
       settings.showWidgets = els.toggleWidgets.checked;
@@ -2412,23 +2900,43 @@
     });
 
     els.btnResetAll.addEventListener("click", async () => {
-      const ok = await askConfirm("Thao tác này sẽ XÓA toàn bộ ghi chú, ảnh nền tùy chọn, số phiên Pomodoro hôm nay, thay thế mọi lối tắt và đưa cài đặt về mặc định. Tiếp tục?");
+      const ok = await askConfirm("Thao tác này sẽ XÓA toàn bộ ghi chú, việc làm (Todos), tiêu điểm ngày (Daily Focus), ảnh nền tùy chọn, số phiên Pomodoro hôm nay, thay thế mọi lối tắt và đưa cài đặt về mặc định. Tiếp tục?");
       if (!ok) return;
       settings = { ...DEFAULT_SETTINGS };
       shortcuts = DEFAULT_SHORTCUTS.map((s) => ({ ...s }));
       focusState = { ...DEFAULT_FOCUS };
+      activeCategory = "Tất cả";
+      if (notesSaveTimer) {
+        clearTimeout(notesSaveTimer);
+        notesSaveTimer = null;
+      }
+      try {
+        localStorage.removeItem(CHIME_CLAIM_KEY);
+        localStorage.removeItem(COUNT_CLAIM_KEY);
+      } catch {
+        // Ignore
+      }
+      dailyFocus = "";
+      isEditingDailyFocus = false;
+      dailyFocusCancelFlag = false;
+      if (els.dailyFocusInput) els.dailyFocusInput.hidden = true;
+      if (els.dailyFocusBtn) els.dailyFocusBtn.hidden = false;
+      todos = [];
       els.notesInput.value = "";
       updateNotesCount();
       await StorageAdapter.set(STORAGE_KEYS.SETTINGS, settings);
       await StorageAdapter.set(STORAGE_KEYS.SHORTCUTS, shortcuts);
       await StorageAdapter.set(STORAGE_KEYS.FOCUS, focusState);
       await StorageAdapter.set(STORAGE_KEYS.NOTES, "");
+      await StorageAdapter.set(STORAGE_KEYS.DAILY_FOCUS, "");
+      await StorageAdapter.set(STORAGE_KEYS.TODOS, []);
       await StorageAdapter.remove(STORAGE_KEYS.WALLPAPER);
       applyWallpaper(null);
       applySkinAndVisuals();
       renderEnginePills();
       renderCategoryFilters();
       renderShortcuts();
+      renderTodos();
       renderFocus();
       updateClock();
       scheduleClockTick();
@@ -2477,6 +2985,18 @@
         if (noteChange && !typingHere && !notesSaveTimer) {
           els.notesInput.value = noteChange.newValue ?? "";
           updateNotesCount();
+        }
+
+        const focusTextChange = changes[STORAGE_KEYS.DAILY_FOCUS];
+        if (focusTextChange && !isEditingDailyFocus) {
+          dailyFocus = typeof focusTextChange.newValue === "string" ? focusTextChange.newValue : "";
+          renderDailyFocus();
+        }
+
+        const todosChange = changes[STORAGE_KEYS.TODOS];
+        if (todosChange && Array.isArray(todosChange.newValue)) {
+          todos = cleanTodoList(todosChange.newValue, MAX_BACKUP_TODOS);
+          renderTodos();
         }
 
         const nextFocus = changes[STORAGE_KEYS.FOCUS]?.newValue;
@@ -2569,13 +3089,15 @@
     setupDialogAndPopoverFallbacks();
     initSpecularSheen();
 
-    const [savedSettings, savedShortcuts, savedNotes, savedWallpaper, savedFocus] =
+    const [savedSettings, savedShortcuts, savedNotes, savedWallpaper, savedFocus, savedDailyFocus, savedTodos] =
       await Promise.all([
         StorageAdapter.get(STORAGE_KEYS.SETTINGS, null),
         StorageAdapter.get(STORAGE_KEYS.SHORTCUTS, null),
         StorageAdapter.get(STORAGE_KEYS.NOTES, ""),
         StorageAdapter.get(STORAGE_KEYS.WALLPAPER, null),
         StorageAdapter.get(STORAGE_KEYS.FOCUS, null),
+        StorageAdapter.get(STORAGE_KEYS.DAILY_FOCUS, ""),
+        StorageAdapter.get(STORAGE_KEYS.TODOS, []),
       ]);
 
     if (savedSettings && typeof savedSettings === "object") {
@@ -2587,6 +3109,8 @@
     if (savedFocus && typeof savedFocus === "object") {
       focusState = { ...DEFAULT_FOCUS, ...savedFocus };
     }
+    dailyFocus = typeof savedDailyFocus === "string" ? savedDailyFocus.slice(0, MAX_DAILY_FOCUS_CHARS) : "";
+    todos = cleanTodoList(savedTodos, MAX_BACKUP_TODOS);
     els.notesInput.value = typeof savedNotes === "string" ? savedNotes : "";
     updateNotesCount();
     applyWallpaper(savedWallpaper);
@@ -2599,6 +3123,7 @@
     renderEnginePills();
     renderCategoryFilters();
     renderShortcuts();
+    renderTodos();
     if (!reducedMotionQuery.matches && !settings.powerSaver) {
       document.body.classList.add("is-entering");
       setTimeout(() => document.body.classList.remove("is-entering"), 900);

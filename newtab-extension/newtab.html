@@ -81,11 +81,62 @@
 
   <main id="main-content" class="dashboard">
     <section class="hero" aria-label="Đồng hồ và lời chào">
-      <div class="clock-wrap">
+      <div id="clock-wrap" class="clock-wrap" role="group" aria-label="Đồng hồ">
         <time id="clock-time" class="clock-time">00:00</time>
+        <div id="clock-stacked" class="clock-stacked" aria-hidden="true">
+          <span id="clock-stack-hh" class="clock-stack-part">00</span>
+          <span id="clock-stack-mm" class="clock-stack-part">00</span>
+        </div>
+        <div id="clock-analog" class="clock-analog" aria-hidden="true">
+          <svg id="analog-clock-svg" class="analog-clock-svg" viewBox="0 0 128 128" width="128" height="128" aria-hidden="true">
+            <defs>
+              <radialGradient id="analog-dial-grad" cx="34%" cy="26%" r="76%">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.22)" />
+                <stop offset="58%" stop-color="rgba(255,255,255,0.06)" />
+                <stop offset="100%" stop-color="rgba(255,255,255,0.01)" />
+              </radialGradient>
+              <linearGradient id="analog-rim-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.52)" />
+                <stop offset="50%" stop-color="rgba(255,255,255,0.14)" />
+                <stop offset="100%" stop-color="rgba(255,255,255,0.34)" />
+              </linearGradient>
+            </defs>
+            <circle class="analog-dial" cx="64" cy="64" r="59" fill="url(#analog-dial-grad)" stroke="url(#analog-rim-grad)" stroke-width="1.6" />
+            <circle class="analog-inner-ring" cx="64" cy="64" r="51.5" fill="none" />
+            <g id="analog-ticks" class="analog-ticks"></g>
+            <line id="analog-hand-hour" class="analog-hand analog-hand-hour" x1="64" y1="69" x2="64" y2="34" stroke-linecap="round" />
+            <line id="analog-hand-minute" class="analog-hand analog-hand-minute" x1="64" y1="71" x2="64" y2="21" stroke-linecap="round" />
+            <line id="analog-hand-second" class="analog-hand analog-hand-second" x1="64" y1="76" x2="64" y2="18" stroke-linecap="round" />
+            <circle class="analog-pivot-outer" cx="64" cy="64" r="4.8" />
+            <circle class="analog-pivot-inner" cx="64" cy="64" r="2.1" />
+          </svg>
+        </div>
         <span id="clock-seconds" class="clock-seconds" hidden>00</span>
       </div>
       <h1 id="greeting-text" class="greeting-text">Xin chào</h1>
+      <div id="daily-focus-wrap" class="daily-focus-wrap">
+        <button
+          id="daily-focus-btn"
+          type="button"
+          class="daily-focus-btn"
+          title="Nhấn để chỉnh tiêu điểm hôm nay"
+          aria-label="Chỉnh tiêu điểm hôm nay"
+        >
+          <span id="daily-focus-icon" class="daily-focus-icon" aria-hidden="true"></span>
+          <span id="daily-focus-text" class="daily-focus-text"></span>
+          <span id="daily-focus-edit-hint" class="daily-focus-edit-hint" aria-hidden="true"></span>
+        </button>
+        <input
+          id="daily-focus-input"
+          class="daily-focus-input"
+          type="text"
+          maxlength="100"
+          autocomplete="off"
+          hidden
+          placeholder="Tiêu điểm hôm nay của bạn… (Enter lưu · Esc hủy)"
+          aria-label="Nhập tiêu điểm hôm nay"
+        >
+      </div>
     </section>
 
     <section class="search-section" aria-label="Tìm kiếm đa công cụ">
@@ -137,19 +188,59 @@
     <section id="widgets-row" class="widgets-row" aria-label="Ghi chú và tập trung">
       <article id="notes-card" class="glass-surface widget-card specular-surface">
         <div class="widget-head">
-          <label for="quick-notes" class="widget-title">Ghi chú nhanh</label>
-          <div class="widget-actions">
+          <div class="notes-mode-tabs" role="tablist" aria-label="Chế độ Ghi chú và Việc làm">
+            <button
+              id="tab-notes"
+              type="button"
+              role="tab"
+              class="notes-tab-btn"
+              aria-selected="true"
+              aria-controls="notes-pane"
+            >Ghi chú</button>
+            <button
+              id="tab-todo"
+              type="button"
+              role="tab"
+              class="notes-tab-btn"
+              aria-selected="false"
+              aria-controls="todo-pane"
+            >Việc làm</button>
+          </div>
+          <div id="notes-actions" class="widget-actions">
             <span id="notes-count" class="widget-meta">0 ký tự</span>
             <button id="btn-copy-notes" type="button" class="icon-btn" title="Sao chép ghi chú" aria-label="Sao chép ghi chú"></button>
             <button id="btn-clear-notes" type="button" class="icon-btn" title="Xóa ghi chú" aria-label="Xóa ghi chú"></button>
           </div>
+          <div id="todo-actions" class="widget-actions" hidden>
+            <span id="todo-count" class="widget-meta">0/0 xong</span>
+            <button id="btn-clear-done-todos" type="button" class="icon-btn" title="Xóa việc đã xong" aria-label="Xóa việc đã xong"></button>
+          </div>
         </div>
-        <textarea
-          id="quick-notes"
-          class="notes-input"
-          rows="3"
-          placeholder="Viết nhanh ý tưởng, lịch học, việc cần làm… (tự lưu)"
-        ></textarea>
+        <div id="notes-pane" class="notes-pane" role="tabpanel" aria-labelledby="tab-notes">
+          <label for="quick-notes" class="sr-only">Ghi chú nhanh</label>
+          <textarea
+            id="quick-notes"
+            class="notes-input"
+            rows="3"
+            placeholder="Viết nhanh ý tưởng, lịch học, việc cần làm… (tự lưu)"
+          ></textarea>
+        </div>
+        <div id="todo-pane" class="todo-pane" role="tabpanel" aria-labelledby="tab-todo" hidden>
+          <form id="todo-form" class="todo-add-row">
+            <label for="todo-input" class="sr-only">Thêm việc cần làm</label>
+            <input
+              id="todo-input"
+              class="todo-input"
+              type="text"
+              maxlength="120"
+              autocomplete="off"
+              placeholder="Thêm việc cần làm… (Enter)"
+            >
+            <button id="btn-todo-add" type="submit" class="todo-add-btn" aria-label="Thêm việc làm">Thêm</button>
+          </form>
+          <ul id="todo-list" class="todo-list" aria-label="Danh sách việc làm"></ul>
+          <p id="todo-empty" class="todo-empty" hidden>Chưa có việc nào. Thêm mục đầu tiên bên trên!</p>
+        </div>
       </article>
 
       <article id="focus-card" class="glass-surface widget-card focus-card specular-surface">
@@ -214,8 +305,9 @@
 
     <div class="panel-body">
       <fieldset class="panel-group">
-        <legend class="panel-label">Tông kính (đồng bộ Dynamic Island)</legend>
+        <legend class="panel-label">Tông kính trang Tab Mới</legend>
         <div id="skin-options" class="option-grid option-grid-2"></div>
+        <p class="field-hint">Chrome không cho tiện ích tự đổi màu khung trên (tab, thanh địa chỉ). Muốn khớp màu, hãy chuyển gói theme-obsidian, theme-aurora hoặc theme-daylight trong Cài đặt giao diện Chrome.</p>
       </fieldset>
 
       <fieldset class="panel-group">
@@ -252,13 +344,25 @@
       </fieldset>
 
       <fieldset class="panel-group">
+        <legend class="panel-label">Kiểu đồng hồ</legend>
+        <div id="clock-style-options" class="option-grid option-grid-3"></div>
+      </fieldset>
+
+      <fieldset class="panel-group">
         <legend class="panel-label">Hiển thị</legend>
         <label class="field-label" for="setting-user-name">Tên lời chào</label>
-        <input id="setting-user-name" class="text-input" type="text" maxlength="30" placeholder="Ví dụ: Chanh">
+        <input id="setting-user-name" class="text-input" type="text" maxlength="30" placeholder="Ví dụ: Minh">
+
+        <span class="field-label field-label-spaced">Biểu tượng lối tắt</span>
+        <div id="shortcut-icon-options" class="option-grid option-grid-1"></div>
 
         <label class="toggle-row" for="toggle-seconds">
           <span>Hiện giây trên đồng hồ</span>
           <input id="toggle-seconds" type="checkbox">
+        </label>
+        <label class="toggle-row" for="toggle-daily-focus">
+          <span>Hiện tiêu điểm / câu nói ngày</span>
+          <input id="toggle-daily-focus" type="checkbox" checked>
         </label>
         <label class="toggle-row" for="toggle-widgets">
           <span>Hiện Ghi chú &amp; Pomodoro</span>
@@ -331,7 +435,7 @@
 
       <div class="form-field">
         <label class="field-label" for="sc-title">Tên lối tắt <span class="req">*</span></label>
-        <input id="sc-title" class="text-input" type="text" maxlength="40" required placeholder="Ví dụ: Cổng sinh viên HaUI">
+        <input id="sc-title" class="text-input" type="text" maxlength="40" required placeholder="Ví dụ: Trang học tập">
       </div>
 
       <div class="form-field">
